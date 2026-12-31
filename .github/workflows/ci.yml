@@ -22,18 +22,8 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
-      - name: Run benchmark (if present)
-        run: |
-          if [ -f benchmark.py ]; then
-            python benchmark.py
-          elif [ -f benchmarks/benchmark.py ]; then
-            python benchmarks/benchmark.py
-          elif [ -f benchmark/benchmark.py ]; then
-            python benchmark/benchmark.py
-          else
-            echo "No benchmark script found; skipping."
-          fi
-
+     - name: Run scenario sanity sweep
+        run: python benchmark/scenario_validation.py
       - name: Scan for secret-like patterns
         run: |
           set +e
