@@ -133,6 +133,14 @@
       menuSchoolSub: "A school that knows its water.",
       menuHotelSub: "Litres per guest-night, honestly.",
       menuMethodSub: "Sources, formula and honest scope.",
+      guideLabel: "Simply", tryExample: "Try an example",
+      guideTwin: "This is Tunisia's water in one picture. Move the rain lever and watch which regions feel it first.",
+      guideFarmer: "You have land? Tell us your region and its size, and we tell you what to plant with the water you have, and how much to water each week.",
+      guideHousehold: "Think there is a leak at home? We help you find it, and count what it costs you every month.",
+      guideMuni: "You run a town or a network? See where to fix first, and how much water a repair brings back to people.",
+      guideSchool: "Your school, counted honestly: how much water each student uses, and what a simple target saves in a year.",
+      guideHotel: "How many litres does one guest-night really use? Know the number, then lower it without touching comfort.",
+      guideMethod: "Where the numbers come from, the formula behind them, and what QATRA does not claim.",
       navFarmer: "Farmer+", navHousehold: "Household+",
       navMuni: "Municipality", navSchool: "School", navHotel: "Hotel",
       farmerEyebrow: "Farmer+", farmerTitle: "Choose the crop your water can carry",
@@ -236,6 +244,14 @@
       menuSchoolSub: "Une école qui connaît son eau.",
       menuHotelSub: "Litres par nuitée, honnêtement.",
       menuMethodSub: "Sources, formule et portée honnête.",
+      guideLabel: "En simple", tryExample: "Essayer un exemple",
+      guideTwin: "Voici l'eau de la Tunisie en une image. Déplacez le levier de la pluie et regardez quelles régions le ressentent en premier.",
+      guideFarmer: "Vous avez une terre ? Dites-nous votre région et sa taille, et nous vous disons quoi planter avec l'eau que vous avez, et combien arroser chaque semaine.",
+      guideHousehold: "Vous pensez qu'il y a une fuite à la maison ? Nous vous aidons à la trouver, et à compter ce qu'elle vous coûte chaque mois.",
+      guideMuni: "Vous gérez une ville ou un réseau ? Voyez où réparer en premier, et combien d'eau une réparation rend aux habitants.",
+      guideSchool: "Votre école, comptée honnêtement : combien d'eau utilise chaque élève, et ce qu'un objectif simple économise en un an.",
+      guideHotel: "Combien de litres utilise vraiment une nuitée ? Connaissez le chiffre, puis baissez-le sans toucher au confort.",
+      guideMethod: "D'où viennent les chiffres, la formule derrière, et ce que QATRA ne prétend pas.",
       navFarmer: "Agriculteur+", navHousehold: "Foyer+",
       navMuni: "Municipalité", navSchool: "École", navHotel: "Hôtel",
       farmerEyebrow: "Agriculteur+", farmerTitle: "Choisissez la culture que votre eau peut porter",
@@ -339,6 +355,14 @@
       menuSchoolSub: "مدرسة تعرف ماها.",
       menuHotelSub: "لترات لكل ليلة ضيف، بصدق.",
       menuMethodSub: "المصادر والمعادلة والنطاق بصدق.",
+      guideLabel: "ببساطة", tryExample: "جرّب مثال",
+      guideTwin: "هذي ماء تونس في تصويرة وحدة. حرّك رافعة المطر وشوف أناهي الجهات تحسّ بيها قبل.",
+      guideFarmer: "عندك أرض؟ قولنا جهتك ومساحتها، ونقولولك شنية تزرع بالماء اللي عندك، وقداش تسقي كل جمعة.",
+      guideHousehold: "شاكك فمّا تسرّب في الدار؟ نعاونوك تلقاه، ونحسبولك قداش يكلّفك كل شهر.",
+      guideMuni: "تسيّر في مدينة وإلا شبكة؟ شوف منين تصلّح قبل، وقداش ماء يرجع للعباد بعد الإصلاح.",
+      guideSchool: "مدرستك، محسوبة بصدق: قداش ماء يستعمل كل تلميذ، وشنية يوفّر هدف ساهل في عام.",
+      guideHotel: "قداش لتر تستعمل ليلة ضيف وحدة بالحق؟ اعرف الرقم، وبعد نقصو من غير ما تمسّ الراحة.",
+      guideMethod: "منين جاو الأرقام، المعادلة اللي وراهم، وشنية قطرة ما تدّعيش.",
       navFarmer: "الفلاح+", navHousehold: "الدار+",
       navMuni: "البلدية", navSchool: "المدرسة", navHotel: "النزل",
       farmerEyebrow: "الفلاح+", farmerTitle: "اختار المحصول اللي ماك يقدر عليه",
@@ -658,7 +682,43 @@
     document.querySelectorAll("[data-p18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-p18n-aria")));
     });
-    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+  
+  /* "Try an example": fill a door with sensible numbers so a first-time
+     visitor sees a real result before touching anything. */
+  var EXAMPLES = {
+    twin: { "in-rain": -20, "in-demand": 10, "in-agri": 75, "in-eff": 10 },
+    farmer: { "pf-area": 3, "pf-rain-area": 120, "pf-rainfall": 300,
+      "pf-daily-need": 250, "irr-area": 3 },
+    household: { "ph-meter-start": 100, "ph-meter-end": 100.05,
+      "ph-hours": 8, "ph-drips": 10, "ph-bill-m3": 18, "ph-tariff": 1,
+      "ph-people": 4, "ph-saving": 25, "home-people": 4 },
+    municipality: { "pm-population": 80000, "pm-supply": 6000000,
+      "pm-leak": 35, "pm-leak-reduction": 40, "pm-efficiency": 15 },
+    school: { "ps-students": 800, "ps-days": 190, "ps-litres-now": 30,
+      "ps-litres-target": 18, "ps-taps": 5 },
+    hotel: { "pt-rooms": 120, "pt-occupancy": 70, "pt-guests": 1.9,
+      "pt-now-litres": 340, "pt-target-litres": 240 }
+  };
+  var EXAMPLE_TARGET = {
+    twin: "scenario", farmer: "farmer-plus", household: "household-plus",
+    municipality: "municipality", school: "school", hotel: "hotel"
+  };
+  document.querySelectorAll("[data-example]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var door = btn.getAttribute("data-example");
+      var values = EXAMPLES[door] || {};
+      Object.keys(values).forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        el.value = values[id];
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      var target = $(EXAMPLE_TARGET[door]);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
     });
     fillSelects();
@@ -684,10 +744,13 @@
      with the sticky submenu to switch. Hash: #farmer, #fr/farmer, #ar/farmer.
      Legacy section hashes (#map, #farmer-plus, ...) still open their door. */
   var VIEWS = {
-    home: [], twin: ["map", "scenario", "charts"],
-    farmer: ["farmer-plus"], household: ["household-plus"],
-    municipality: ["municipality"], school: ["school"],
-    hotel: ["hotel"], method: ["who", "method"]
+    home: [], twin: ["guide-twin", "map", "scenario", "charts"],
+    farmer: ["guide-farmer", "farmer-plus"],
+    household: ["guide-household", "household-plus"],
+    municipality: ["guide-municipality", "municipality"],
+    school: ["guide-school", "school"],
+    hotel: ["guide-hotel", "hotel"],
+    method: ["guide-method", "who", "method"]
   };
   var LEGACY = {
     top: "home", map: "twin", scenario: "twin", charts: "twin",
