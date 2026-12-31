@@ -738,8 +738,14 @@
         chip.setAttribute("aria-current", "true");
         var bar = chip.parentNode;
         if (bar && bar.scrollWidth > bar.clientWidth) {
-          bar.scrollLeft = chip.offsetLeft - bar.offsetLeft -
-            (bar.clientWidth - chip.clientWidth) / 2;
+          /* Scroll the minimum needed to reveal the active chip —
+             never push Home off-screen just to centre it. */
+          var chipLeft = chip.offsetLeft - bar.offsetLeft;
+          var chipRight = chipLeft + chip.clientWidth;
+          if (chipLeft < bar.scrollLeft) bar.scrollLeft = Math.max(0, chipLeft - 8);
+          else if (chipRight > bar.scrollLeft + bar.clientWidth) {
+            bar.scrollLeft = chipRight - bar.clientWidth + 8;
+          }
         }
       } else {
         chip.removeAttribute("aria-current");
