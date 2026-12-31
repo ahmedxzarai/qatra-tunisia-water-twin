@@ -25,13 +25,17 @@ thinking about a season, a household thinking about a summer, a municipality
 thinking about priorities, and a student who wants the system — not just the
 headline — to make sense.
 
-> **Live demo:** coming via GitHub Pages. Until the Pages address is published,
-> run it locally in under a minute — see [How to run](#how-to-run).
+> **Live demo:** [qatra-tn.pages.dev](https://qatra-tn.pages.dev/) —
+> Arabic opens directly at [qatra-tn.pages.dev/#ar](https://qatra-tn.pages.dev/#ar).
 
 <br>
 
 ## What you can do
 
+- **Choose your door** — the front page presents QATRA, then a menu opens
+  one door at a time: The Twin, Farmer+, Household+, Municipality, School,
+  Hotel, Method. Nobody scrolls the whole platform to find their tool;
+  a sticky menu switches doors from anywhere.
 - **Explore scenarios** — vary rainfall and demand, and compare what changes.
 - **Real map, real governorates** — all 24 Tunisian governorates with real
   (simplified) boundaries from geoBoundaries / OpenStreetMap (ODbL),

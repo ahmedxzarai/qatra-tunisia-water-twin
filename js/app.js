@@ -332,7 +332,7 @@
 
   /* Defaults: drip irrigation, selected region synced.
      Deep link: #en / #fr / #ar opens that language directly. */
-  var startLang = (location.hash || "").replace("#", "");
+  var startLang = (location.hash || "").replace("#", "").split("/")[0];
   applyLanguage(["en", "fr", "ar"].indexOf(startLang) >= 0 ? startLang : "en");
   $("irr-method").value = "drip";
   $("irr-region").value = selectedId;

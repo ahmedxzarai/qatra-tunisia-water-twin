@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#scenario" data-i18n="skip">Skip to scenario</a>
+<a class="skip" href="#twin" data-i18n="skip">Skip to scenario</a>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="hero-top">
       <p class="eyebrow" data-i18n="eyebrow">Tunisia Water Twin · قطرة</p>
@@ -37,16 +37,71 @@
 
 <main class="wrap">
 
-  <nav class="tools-nav" data-p18n-aria="toolsLabel" aria-label="Platform tools">
-    <span class="tools-nav-label" data-p18n="toolsLabel">Platform tools</span>
-    <a class="tool-chip" href="#farmer-plus" data-p18n="navFarmer">Farmer+</a>
-    <a class="tool-chip" href="#household-plus" data-p18n="navHousehold">Household+</a>
-    <a class="tool-chip" href="#municipality" data-p18n="navMuni">Municipality</a>
-    <a class="tool-chip" href="#school" data-p18n="navSchool">School</a>
-    <a class="tool-chip" href="#hotel" data-p18n="navHotel">Hotel</a>
+  <nav class="submenu" data-p18n-aria="navLabel" aria-label="Jump to a section">
+    <span class="submenu-label">QATRA</span>
+    <span class="submenu-scroll">
+    <a class="tool-chip" href="#home" data-view="home" data-p18n="navHome">Home</a>
+    <a class="tool-chip" href="#twin" data-view="twin" data-p18n="navTwin">The Twin</a>
+    <a class="tool-chip" href="#farmer" data-view="farmer" data-p18n="navFarmer">Farmer+</a>
+    <a class="tool-chip" href="#household" data-view="household" data-p18n="navHousehold">Household+</a>
+    <a class="tool-chip" href="#municipality" data-view="municipality" data-p18n="navMuni">Municipality</a>
+    <a class="tool-chip" href="#school" data-view="school" data-p18n="navSchool">School</a>
+    <a class="tool-chip" href="#hotel" data-view="hotel" data-p18n="navHotel">Hotel</a>
+    <a class="tool-chip" href="#method" data-view="method" data-p18n="navMethod">Method</a>
+    </span>
+    <span class="submenu-lang" role="group" aria-label="Language / Langue / اللغة">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+    </span>
   </nav>
 
-  <section class="split" aria-labelledby="map-title">
+  <section id="home-menu" class="menu-home" aria-labelledby="menu-title">
+    <div class="menu-head">
+      <p class="card-label" data-p18n="menuEyebrow">The menu</p>
+      <h2 id="menu-title" data-p18n="menuTitle">Choose your door</h2>
+      <p class="lede" data-p18n="menuSub">One platform, seven doors. Take only what you need.</p>
+    </div>
+    <div class="menu-grid">
+      <button type="button" class="menu-card menu-card-wide menu-card-dark" data-view-target="twin">
+        <span class="menu-card-top"><span class="menu-num">01</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navTwin">The Twin</span>
+        <span class="menu-card-sub" data-p18n="menuTwinSub">Map, scenario and water use — move the rain, watch Tunisia answer.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="farmer">
+        <span class="menu-card-top"><span class="menu-num">02</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navFarmer">Farmer+</span>
+        <span class="menu-card-sub" data-p18n="menuFarmerSub">Crop choice, rainwater and irrigation for your land.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="household">
+        <span class="menu-card-top"><span class="menu-num">03</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navHousehold">Household+</span>
+        <span class="menu-card-sub" data-p18n="menuHouseholdSub">Find the leak, shrink the bill, save every day.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="municipality">
+        <span class="menu-card-top"><span class="menu-num">04</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navMuni">Municipality</span>
+        <span class="menu-card-sub" data-p18n="menuMuniSub">Where first, and what a fix is worth.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="school">
+        <span class="menu-card-top"><span class="menu-num">05</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navSchool">School</span>
+        <span class="menu-card-sub" data-p18n="menuSchoolSub">A school that knows its water.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="hotel">
+        <span class="menu-card-top"><span class="menu-num">06</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navHotel">Hotel</span>
+        <span class="menu-card-sub" data-p18n="menuHotelSub">Litres per guest-night, honestly.</span>
+      </button>
+      <button type="button" class="menu-card" data-view-target="method">
+        <span class="menu-card-top"><span class="menu-num">07</span><span class="menu-arrow" aria-hidden="true">&#8599;</span></span>
+        <span class="menu-card-title" data-p18n="navMethod">Method</span>
+        <span class="menu-card-sub" data-p18n="menuMethodSub">Sources, formula and honest scope.</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="split" id="map" aria-labelledby="map-title">
     <div>
       <h2 id="map-title" data-i18n="mapTitle"></h2>
       <p class="lede" data-i18n="mapSub"></p>
@@ -126,7 +181,7 @@
     </details>
   </section>
 
-  <section aria-labelledby="charts-title">
+  <section id="charts" aria-labelledby="charts-title">
     <h2 id="charts-title" data-i18n="chartsTitle"></h2>
     <div class="charts">
       <article class="card">
@@ -154,47 +209,6 @@
         <div id="rain-chart" class="bars rain-bars"></div>
       </article>
     </div>
-  </section>
-
-  <section class="split advisors" aria-labelledby="irr-title">
-    <article class="card advisor">
-      <h2 id="irr-title" data-i18n="irrTitle"></h2>
-      <p class="lede" data-i18n="irrSub"></p>
-      <div class="form-grid">
-        <div><label for="irr-crop" data-i18n="crop"></label><select id="irr-crop"></select></div>
-        <div><label for="irr-soil" data-i18n="soil"></label><select id="irr-soil"></select></div>
-        <div><label for="irr-region" data-i18n="region"></label><select id="irr-region"></select></div>
-        <div><label for="irr-area" data-i18n="area"></label><input id="irr-area" type="number" min="0.1" max="1000" step="0.1" value="2"></div>
-        <div><label for="irr-method" data-i18n="method"></label><select id="irr-method"></select></div>
-      </div>
-      <div class="result" aria-live="polite">
-        <p class="big-number"><span id="irr-mm">—</span> <small>mm / <span data-i18n="perWeek"></span></small></p>
-        <p><strong id="irr-m3">—</strong> m³ <span data-i18n="perWeek"></span> · <strong id="irr-saving">—</strong> <span data-i18n="savingFlood"></span></p>
-        <p><span class="card-label" data-i18n="schedule"></span><br><span id="irr-schedule"></span></p>
-        <p id="irr-advice" class="advice"></p>
-      </div>
-    </article>
-
-    <article class="card advisor">
-      <h2 data-i18n="homeTitle"></h2>
-      <p class="lede" data-i18n="homeSub"></p>
-      <div class="form-grid">
-        <div><label for="home-people" data-i18n="people"></label><input id="home-people" type="number" min="1" max="20" step="1" value="4"></div>
-        <div><label for="home-showers" data-i18n="showers"></label><input id="home-showers" type="number" min="0" max="30" step="1" value="4"></div>
-        <div><label for="home-laundry" data-i18n="laundry"></label><input id="home-laundry" type="number" min="0" max="30" step="1" value="5"></div>
-        <div><label for="home-garden" data-i18n="garden"></label><input id="home-garden" type="number" min="0" max="5000" step="5" value="40"></div>
-        <div class="check"><input id="home-leak" type="checkbox"><label for="home-leak" data-i18n="leak"></label></div>
-      </div>
-      <div class="result" aria-live="polite">
-        <div class="compare">
-          <div><p class="card-label" data-i18n="now"></p><p class="big-number"><span id="home-now">—</span></p></div>
-          <div><p class="card-label" data-i18n="optimised"></p><p class="big-number teal-text"><span id="home-opt">—</span></p></div>
-        </div>
-        <p><span data-i18n="litresDay"></span> · <strong id="home-saving">—</strong> <span data-i18n="savedDay"></span> (<span id="home-saving-pct">—</span>)</p>
-        <div class="home-bars" aria-hidden="true"><div id="home-bar-now" class="home-bar now-bar"></div><div id="home-bar-opt" class="home-bar opt-bar"></div></div>
-        <p class="advice" data-i18n="homeTips"></p>
-      </div>
-    </article>
   </section>
 
   <!-- ===== Platform v2 tools (js/platform.js) ===== -->
@@ -232,6 +246,25 @@
         </div>
         <p class="note" data-p18n="rainNote"></p>
       </article>
+    </div>
+    <div class="tool-grid tool-grid-offset advisor-wide">
+    <article class="card advisor">
+      <h2 id="irr-title" data-i18n="irrTitle"></h2>
+      <p class="lede" data-i18n="irrSub"></p>
+      <div class="form-grid">
+        <div><label for="irr-crop" data-i18n="crop"></label><select id="irr-crop"></select></div>
+        <div><label for="irr-soil" data-i18n="soil"></label><select id="irr-soil"></select></div>
+        <div><label for="irr-region" data-i18n="region"></label><select id="irr-region"></select></div>
+        <div><label for="irr-area" data-i18n="area"></label><input id="irr-area" type="number" min="0.1" max="1000" step="0.1" value="2"></div>
+        <div><label for="irr-method" data-i18n="method"></label><select id="irr-method"></select></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="big-number"><span id="irr-mm">—</span> <small>mm / <span data-i18n="perWeek"></span></small></p>
+        <p><strong id="irr-m3">—</strong> m³ <span data-i18n="perWeek"></span> · <strong id="irr-saving">—</strong> <span data-i18n="savingFlood"></span></p>
+        <p><span class="card-label" data-i18n="schedule"></span><br><span id="irr-schedule"></span></p>
+        <p id="irr-advice" class="advice"></p>
+      </div>
+    </article>
     </div>
   </section>
 
@@ -289,6 +322,28 @@
           <li><label><input type="checkbox" id="ph-check-5"> <span data-p18n="bc5"></span></label></li>
         </ul>
       </article>
+    </div>
+    <div class="tool-grid tool-grid-offset advisor-wide">
+    <article class="card advisor">
+      <h2 data-i18n="homeTitle"></h2>
+      <p class="lede" data-i18n="homeSub"></p>
+      <div class="form-grid">
+        <div><label for="home-people" data-i18n="people"></label><input id="home-people" type="number" min="1" max="20" step="1" value="4"></div>
+        <div><label for="home-showers" data-i18n="showers"></label><input id="home-showers" type="number" min="0" max="30" step="1" value="4"></div>
+        <div><label for="home-laundry" data-i18n="laundry"></label><input id="home-laundry" type="number" min="0" max="30" step="1" value="5"></div>
+        <div><label for="home-garden" data-i18n="garden"></label><input id="home-garden" type="number" min="0" max="5000" step="5" value="40"></div>
+        <div class="check"><input id="home-leak" type="checkbox"><label for="home-leak" data-i18n="leak"></label></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="compare">
+          <div><p class="card-label" data-i18n="now"></p><p class="big-number"><span id="home-now">—</span></p></div>
+          <div><p class="card-label" data-i18n="optimised"></p><p class="big-number teal-text"><span id="home-opt">—</span></p></div>
+        </div>
+        <p><span data-i18n="litresDay"></span> · <strong id="home-saving">—</strong> <span data-i18n="savedDay"></span> (<span id="home-saving-pct">—</span>)</p>
+        <div class="home-bars" aria-hidden="true"><div id="home-bar-now" class="home-bar now-bar"></div><div id="home-bar-opt" class="home-bar opt-bar"></div></div>
+        <p class="advice" data-i18n="homeTips"></p>
+      </div>
+    </article>
     </div>
   </section>
 
@@ -420,7 +475,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="personas-title">
+  <section id="who" aria-labelledby="personas-title">
     <h2 id="personas-title" data-i18n="personasTitle"></h2>
     <div class="personas">
       <article class="card persona"><h3 data-i18n="p1t"></h3><p data-i18n="p1"></p></article>
@@ -430,7 +485,7 @@
     </div>
   </section>
 
-  <section class="split" aria-labelledby="method-title">
+  <section class="split" id="method" aria-labelledby="method-title">
     <article>
       <h2 id="method-title" data-i18n="methodTitle"></h2>
       <p class="lede" data-i18n="methodBody"></p>

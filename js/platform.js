@@ -123,7 +123,17 @@
   /* ---------- i18n ---------- */
   var I18N = {
     en: {
-      toolsLabel: "Platform tools", navFarmer: "Farmer+", navHousehold: "Household+",
+      navLabel: "Jump to a section", navHome: "Home", navTwin: "The Twin", navMethod: "Method",
+      menuEyebrow: "The menu", menuTitle: "Choose your door",
+      menuSub: "One platform, seven doors. Take only what you need.",
+      menuTwinSub: "Map, scenario and water use — move the rain, watch Tunisia answer.",
+      menuFarmerSub: "Crop choice, rainwater and irrigation for your land.",
+      menuHouseholdSub: "Find the leak, shrink the bill, save every day.",
+      menuMuniSub: "Where first, and what a fix is worth.",
+      menuSchoolSub: "A school that knows its water.",
+      menuHotelSub: "Litres per guest-night, honestly.",
+      menuMethodSub: "Sources, formula and honest scope.",
+      navFarmer: "Farmer+", navHousehold: "Household+",
       navMuni: "Municipality", navSchool: "School", navHotel: "Hotel",
       farmerEyebrow: "Farmer+", farmerTitle: "Choose the crop your water can carry",
       farmerSub: "Water spent well is income protected. Compare six crops against the water you really have, then let the rain you already receive do more work.",
@@ -216,7 +226,17 @@
       hc6: "Sub-meter laundry and kitchen, and review litres per guest-night each month."
     },
     fr: {
-      toolsLabel: "Outils de la plateforme", navFarmer: "Agriculteur+", navHousehold: "Foyer+",
+      navLabel: "Aller à une section", navHome: "Accueil", navTwin: "Le jumeau", navMethod: "Méthode",
+      menuEyebrow: "Le menu", menuTitle: "Choisissez votre porte",
+      menuSub: "Une plateforme, sept portes. Prenez seulement ce qu'il vous faut.",
+      menuTwinSub: "Carte, scénario et usages — déplacez la pluie, la Tunisie répond.",
+      menuFarmerSub: "Choix de culture, eau de pluie et irrigation pour votre terre.",
+      menuHouseholdSub: "Trouvez la fuite, réduisez la facture, économisez chaque jour.",
+      menuMuniSub: "Là où commencer, et ce que vaut une réparation.",
+      menuSchoolSub: "Une école qui connaît son eau.",
+      menuHotelSub: "Litres par nuitée, honnêtement.",
+      menuMethodSub: "Sources, formule et portée honnête.",
+      navFarmer: "Agriculteur+", navHousehold: "Foyer+",
       navMuni: "Municipalité", navSchool: "École", navHotel: "Hôtel",
       farmerEyebrow: "Agriculteur+", farmerTitle: "Choisissez la culture que votre eau peut porter",
       farmerSub: "Une eau bien dépensée, c'est un revenu protégé. Comparez six cultures à l'eau que vous avez vraiment, puis laissez la pluie déjà reçue travailler davantage.",
@@ -309,7 +329,17 @@
       hc6: "Sous-compteurs pour la buanderie et la cuisine, et revue mensuelle des litres par nuitée."
     },
     ar: {
-      toolsLabel: "أدوات المنصّة", navFarmer: "الفلاح+", navHousehold: "الدار+",
+      navLabel: "امشي لقسم", navHome: "الواجهة", navTwin: "التوأم", navMethod: "المنهجية",
+      menuEyebrow: "المنيو", menuTitle: "اختار بابك",
+      menuSub: "منصّة وحدة، سبعة بيبان. خوذ كان اللي تحتاجو.",
+      menuTwinSub: "الخريطة والسيناريو والاستعمالات — حرّك المطر وشوف تونس تجاوب.",
+      menuFarmerSub: "اختيار المحصول وماء المطر والريّ لأرضك.",
+      menuHouseholdSub: "القى التسرّب، نقص الفاتورة، ووفّر كل نهار.",
+      menuMuniSub: "منين نبداو، وشنية قيمة الإصلاح.",
+      menuSchoolSub: "مدرسة تعرف ماها.",
+      menuHotelSub: "لترات لكل ليلة ضيف، بصدق.",
+      menuMethodSub: "المصادر والمعادلة والنطاق بصدق.",
+      navFarmer: "الفلاح+", navHousehold: "الدار+",
       navMuni: "البلدية", navSchool: "المدرسة", navHotel: "النزل",
       farmerEyebrow: "الفلاح+", farmerTitle: "اختار المحصول اللي ماك يقدر عليه",
       farmerSub: "الماء اللي يتصرف بحكمة يحمي المدخول. قارن ستّة محاصيل بالماء اللي عندك بالحقّ، وخلّي المطر اللي يوصلك يخدم أكثر.",
@@ -628,6 +658,9 @@
     document.querySelectorAll("[data-p18n-aria]").forEach(function (el) {
       el.setAttribute("aria-label", t(el.getAttribute("data-p18n-aria")));
     });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
     fillSelects();
     if (firstRun) {
       firstRun = false;
@@ -646,10 +679,107 @@
       applyLanguage(id.replace("lang-", ""));
     });
   });
-  window.addEventListener("hashchange", function () {
-    var h = (location.hash || "").replace("#", "");
-    if (["en", "fr", "ar"].indexOf(h) >= 0 && h !== lang) applyLanguage(h);
+  /* ---------- Views: front presentation, then one door at a time ----------
+     Home shows the hero + menu. Each door shows only its own sections,
+     with the sticky submenu to switch. Hash: #farmer, #fr/farmer, #ar/farmer.
+     Legacy section hashes (#map, #farmer-plus, ...) still open their door. */
+  var VIEWS = {
+    home: [], twin: ["map", "scenario", "charts"],
+    farmer: ["farmer-plus"], household: ["household-plus"],
+    municipality: ["municipality"], school: ["school"],
+    hotel: ["hotel"], method: ["who", "method"]
+  };
+  var LEGACY = {
+    top: "home", map: "twin", scenario: "twin", charts: "twin",
+    advisors: "farmer", "farmer-plus": "farmer", "household-plus": "household",
+    who: "method"
+  };
+  var currentView = "home";
+  var navChips = Array.prototype.slice.call(
+    document.querySelectorAll(".submenu .tool-chip"));
+
+  function parseHash() {
+    var parts = (location.hash || "").replace("#", "").split("/").filter(Boolean);
+    var out = { lang: null, view: null };
+    parts.forEach(function (part) {
+      if (["en", "fr", "ar"].indexOf(part) >= 0) out.lang = part;
+      else if (VIEWS[part]) out.view = part;
+      else if (LEGACY[part]) out.view = LEGACY[part];
+    });
+    return out;
+  }
+  function writeHash() {
+    var h = lang === "en" ? currentView : lang + "/" + currentView;
+    if (history.replaceState) history.replaceState(null, "", "#" + h);
+  }
+  function showView(view, scroll) {
+    if (!VIEWS[view]) view = "home";
+    currentView = view;
+    document.body.setAttribute("data-view", view);
+    document.body.classList.toggle("view-mode", view !== "home");
+    var hero = document.querySelector(".hero");
+    if (hero) hero.hidden = view !== "home";
+    var menu = $("home-menu");
+    if (menu) menu.hidden = view !== "home";
+    Object.keys(VIEWS).forEach(function (key) {
+      VIEWS[key].forEach(function (id) {
+        var el = $(id);
+        if (!el) return;
+        var on = key === view;
+        el.hidden = !on;
+        el.classList.remove("view-enter");
+        if (on) { void el.offsetWidth; el.classList.add("view-enter"); }
+      });
+    });
+    navChips.forEach(function (chip) {
+      var on = chip.getAttribute("data-view") === view;
+      chip.classList.toggle("active", on);
+      if (on) {
+        chip.setAttribute("aria-current", "true");
+        var bar = chip.parentNode;
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          bar.scrollLeft = chip.offsetLeft - bar.offsetLeft -
+            (bar.clientWidth - chip.clientWidth) / 2;
+        }
+      } else {
+        chip.removeAttribute("aria-current");
+      }
+    });
+    writeHash();
+    if (scroll !== false) window.scrollTo(0, 0);
+  }
+  navChips.forEach(function (chip) {
+    chip.addEventListener("click", function (event) {
+      event.preventDefault();
+      showView(chip.getAttribute("data-view"));
+    });
   });
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var main = $("lang-" + btn.getAttribute("data-lang"));
+      if (main) main.click();
+    });
+  });
+  document.querySelectorAll("[data-view-target]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      showView(card.getAttribute("data-view-target"));
+    });
+  });
+  ["lang-en", "lang-fr", "lang-ar"].forEach(function (id) {
+    var btn = $(id);
+    if (btn) btn.addEventListener("click", writeHash);
+  });
+  window.addEventListener("hashchange", function () {
+    var parsed = parseHash();
+    if (parsed.lang && parsed.lang !== lang) {
+      applyLanguage(parsed.lang);
+      var langBtn = $("lang-" + parsed.lang);
+      if (langBtn) langBtn.click();
+    }
+    if (parsed.view && parsed.view !== currentView) showView(parsed.view);
+    else writeHash();
+  });
+
   document.addEventListener("input", function (event) {
     var id = event.target && event.target.id;
     if (!id || id.charAt(0) !== "p") return;
@@ -685,8 +815,9 @@
 
   window.QATRA_PLATFORM = { calc: CALC, i18n: I18N, setLanguage: applyLanguage };
 
-  var hashLang = (location.hash || "").replace("#", "");
+  var initial = parseHash();
   var docLang = document.documentElement.lang;
-  applyLanguage(["en", "fr", "ar"].indexOf(hashLang) >= 0 ? hashLang :
-    ["en", "fr", "ar"].indexOf(docLang) >= 0 ? docLang : "en");
+  applyLanguage(initial.lang ||
+    (["en", "fr", "ar"].indexOf(docLang) >= 0 ? docLang : "en"));
+  showView(initial.view || "home", false);
 })();
