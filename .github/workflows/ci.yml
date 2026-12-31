@@ -22,8 +22,9 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
-     - name: Run scenario sanity sweep
+      - name: Run scenario sanity sweep
         run: python benchmark/scenario_validation.py
+
       - name: Scan for secret-like patterns
         run: |
           set +e
