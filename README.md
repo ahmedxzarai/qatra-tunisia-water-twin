@@ -36,17 +36,24 @@ headline — to make sense.
   one door at a time: The Twin, Farmer+, Household+, Municipality, School,
   Hotel, Method. Nobody scrolls the whole platform to find their tool;
   a sticky menu switches doors from anywhere.
-- **Explore scenarios** — vary rainfall and demand, and compare what changes.
+- **Explore scenarios** — vary rainfall, demand, agriculture share and
+  efficiency, and compare what changes. The sector chart follows the
+  agriculture lever.
 - **Real map, real governorates** — all 24 Tunisian governorates with real
   (simplified) boundaries from geoBoundaries / OpenStreetMap (ODbL),
   grouped into six water regions; select any governorate to read its region.
-- **See storage, not just weather** — follow how dam storage buffers a dry
-  spell, and where that buffer runs thin.
+- **Today's decision (قرار اليوم)** — one line at the top of the Farmer
+  door, mirrored in The Twin: live Open-Meteo rain forecast for your
+  region, the dated dam level (42.3%, 23 Dec 2026), and your crop's
+  need, combined into one concrete decision — delay, reduce, or water
+  as planned, with the cubic metres at stake. No forecast, no invented
+  rain: the line falls back to the dam level and the crop need.
 - **Trilingual, RTL included** — full English, French and Arabic (عربي) interface; Arabic switches the whole dashboard to right-to-left.
 - **Read pressure at a glance** — a simple water-stress view that stays
   legible on a phone as well as a desktop.
-- **Question the assumptions** — every number is traceable to a stated source
-  or a stated simplification. Start with
+- **Question the assumptions** — cited figures carry their source and
+  date next to them; everything else is labelled illustrative or
+  estimate in its own title. Start with
   [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and
   [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
@@ -69,25 +76,33 @@ The same formulas run in the dashboard and in the Python package
 computes:
 
 - **Farmers** — `crop_choice`: rank crops for your region against the water
-  you actually have (weekly budget, suitability score, fits / tight / over),
-  plus `irrigation_advice` by crop, soil, region and method.
+  you actually have (weekly budget, suitability score, fits / tight / over —
+  and when even the best crop is over budget it is labelled the least
+  thirsty option, not a recommendation), `irrigation_advice` by crop, soil,
+  region and method, a live Open-Meteo weather line with
+  `weather_irrigation_advice` / `today_decision`, and optional
+  `crop_economics` (dinar per m³ from your own yield and price — QATRA
+  invents no prices).
 - **Households** — `household_saver`, `leak_check` (overnight meter test or
-  drip count), `rainwater_harvesting` with a tank-size suggestion, and
-  `bill_estimator` using the tariff from your own bill (user-entered —
-  QATRA publishes no official tariff).
+  drip count), `rainwater_harvesting` with a tank-size suggestion,
+  `bill_estimator` using the tariff from your own bill (blank until you
+  enter it — QATRA publishes no official tariff), a saving plan ranked by
+  your own numbers (`household_plan`), and a monthly meter log that stays
+  in your browser.
 - **Schools** — `school_audit`: an audit real schools can run with their own
   numbers — litres per student per day, leaking taps, an annual target and
-  the saving it represents.
+  the saving it represents — plus a ranked plan (`school_plan`).
 - **Municipalities** — `municipality_plan` (what leak reduction plus
   efficiency could save, in m³ and people-equivalent) and
   `region_priority_ranking` under any scenario.
-- **Hotels** — `hotel_plan`: water per guest-night now versus a target, and
-  the cubic metres a year that difference is worth.
+- **Hotels** — `hotel_plan`: water per guest-night now versus a target, the
+  cubic metres a year that difference is worth, and a ranked plan
+  (`hotel_plan_ranked`).
 - **Everyone** — the scenario explorer: rainfall, demand, agriculture share
   and efficiency over six clearly-labelled illustrative regions.
 
-Presenting QATRA to an institution? Start with the one-pager in French and
-Arabic: [docs/MINISTRY_ONE_PAGER.md](docs/MINISTRY_ONE_PAGER.md). Where the
+Presenting QATRA to an institution? Start with the institution note in
+French and Arabic: [docs/MINISTRY_ONE_PAGER.md](docs/MINISTRY_ONE_PAGER.md). Where the
 project is heading: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 <br>
@@ -107,7 +122,7 @@ python -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Run the tests (85 tests — model, data and every platform calculator):
+Run the tests (97 tests — model, data and every platform calculator):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -142,21 +157,25 @@ scenario engine, and the people the answers are for.*
 
 ## The scenario model, in one breath
 
-QATRA is a deliberately small stock-and-flow model. Storage carries over from
-one period to the next; rainfall scales inflow; demand and losses draw storage
-down; capacity caps what can be held:
+QATRA is a deliberately small weighted risk-index model — not a
+hydrological simulation. Each of the six illustrative regions gets a
+risk score from six components, adjusted by the scenario levers and
+clamped to 0–100:
 
 ```text
-inflow(t)   = base_inflow × (1 + Δrain)
-storage(t+1) = clamp(storage(t) + inflow(t) − demand(t) − losses(t),
-                     0, capacity)
-stress(t)    = demand(t) / max(supply(t), ε)
+risk = 0.30·scarcity + 0.20·demand pressure + 0.20·groundwater
+     + 0.15·reserve deficit + 0.10·population + 0.05·agriculture
 ```
 
-Outputs are shown as normalised, illustrative indices so scenarios can be
-compared honestly — *wetter versus drier*, *today versus higher demand* —
-without pretending to a precision the inputs do not support. The full
-assumptions, units and limits are in
+National risk weights the regions by population pressure. The reserve
+buffer is a synthetic horizon,
+`9 × (1 + rain/100) ÷ (1 + demand/100) × (1 + efficiency/200) ×
+(75 ÷ agriculture share)` months, clamped to 1–24 and labelled
+illustrative wherever it appears. The same formula runs in
+`qatra/model.py` and `js/app.js`, and is printed in full in the Twin
+door. Outputs compare scenarios honestly — *wetter versus drier*,
+*today versus higher demand* — without pretending to a precision the
+inputs do not support. Full assumptions and limits:
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 <br>
@@ -167,7 +186,8 @@ assumptions, units and limits are in
 | --- | --- | --- |
 | [FAO AQUASTAT](https://data.apps.fao.org/aquastat) | Country-level water resources, withdrawals and long-run context for Tunisia | CC-BY-4.0 — attribute FAO AQUASTAT |
 | World Bank press release, 2026-09-22 | Recent public framing of Tunisia's water challenges and priorities | Public press material — attribute the World Bank; check the release for reuse terms |
-| ONAGRI dam bulletin, via EcoloMag | Reported dam-storage levels and seasonal bulletin context | Public bulletin reporting — attribute ONAGRI / EcoloMag; verify reuse terms with the publisher |
+| Direction générale des barrages statement, 23 Dec 2026, via Mosaïque FM, reported by [Espace Manager](https://espacemanager.com/barrages-tunisiens-un-taux-de-remplissage-de-423-leau-potable-garantie-pour-lete-2027/) | Dam filling 42.3% (989.63 million m³); North ≈50%, Cap Bon 57%, Centre 9.3% | Public statement reporting — attribute the DG des barrages and the reporting outlet; figure is dated, not live |
+| [Open-Meteo](https://open-meteo.com) forecast API | 7-day rain and temperature for the Farmer door weather line and Today's decision | CC BY 4.0 — "Weather data by Open-Meteo.com"; free non-commercial use; only region coordinates are sent |
 | [geoBoundaries](https://www.geoboundaries.org) gbOpen TUN ADM1 (OpenStreetMap contributors) | Real boundaries of Tunisia's 24 governorates, simplified for the web map | ODbL 1.0 — © OpenStreetMap contributors; geometry stays ODbL (code is MIT) |
 
 Details, access notes and attribution wording:
@@ -199,7 +219,7 @@ tests/  benchmark/    model checks and scenario benchmark
 assets/figures/       architecture figure
 assets/badges/        local README badges
 docs/                 methodology, data sources, roadmap,
-                      ministry one-pager (FR/AR), GitHub About copy
+                      institution note (FR/AR), GitHub About copy
 ```
 
 <br>

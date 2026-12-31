@@ -45,9 +45,13 @@ _FALLBACK = {
         "industry_withdrawal_km3": 0.08,
         "average_rainfall_mm": 207,
         "water_stress_pct": 97.05,
-        "dam_filling_pct_2025_08_25": 30.9,
-        "centre_dams_filling_pct_2025_08_25": 9.9,
-        "share_of_reserve_in_north_pct": 92,
+        # Direction generale des barrages statement, 23 Dec 2026,
+        # via Mosaique FM, reported by Espace Manager / BusinessNews.
+        "dam_filling_pct_2026_12_23": 42.3,
+        "dam_volume_million_m3_2026_12_23": 989.63,
+        "north_dams_filling_pct_2026_12_23_approx": 50,
+        "cap_bon_dams_filling_pct_2026_12_23": 57,
+        "centre_dams_filling_pct_2026_12_23": 9.3,
     },
     "sources": [
         {"name": "FAO AQUASTAT (2023), CC-BY-4.0",
@@ -58,8 +62,9 @@ _FALLBACK = {
         {"name": "World Bank press release (2026-09-22)",
          "url": "https://www.worldbank.org/en/news/press-release/2026/09/22/"
                 "world-bank-stronger-water-management-could-unlock-growth-protect-jobs"},
-        {"name": "ONAGRI figures via Écolo Mag Tunisie",
-         "url": "https://ecolomagtunisie.tn/en/dossiers/stress-hydrique.html"},
+        {"name": "Direction generale des barrages statement, 23 Dec 2026, "
+                 "via Mosaique FM, reported by Espace Manager",
+         "url": "https://espacemanager.com/barrages-tunisiens-un-taux-de-remplissage-de-423-leau-potable-garantie-pour-lete-2027/"},
     ],
     "regions": [
         {"id": "northwest", "name_en": "Northwest", "name_fr": "Nord-Ouest",

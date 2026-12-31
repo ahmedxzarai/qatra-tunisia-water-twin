@@ -1,4 +1,4 @@
-# QATRA — Note de présentation
+# QATRA — Note de présentation pour institutions
 
 ### Un jumeau numérique de l'eau en Tunisie, au service de meilleures décisions
 
@@ -36,8 +36,14 @@ confiance.
   prélèvements par secteur, moyennes de long terme.
 - **Communiqué de la Banque mondiale** (2026-09-22) : cadrage public récent
   des priorités de l'eau en Tunisie.
-- **Bulletin des barrages de l'ONAGRI**, rapporté par Écolo Mag : contexte
-  saisonnier agrégé des réserves.
+- **Déclaration de la Direction générale des barrages** (23 déc. 2026, sur
+  Mosaïque FM, rapportée par Espace Manager) : barrages à 42,3 %
+  (989,63 millions de m³) ; Nord ≈50 %, Cap Bon 57 %, Centre 9,3 %.
+  Chiffre daté, jamais présenté comme en direct.
+- **Open-Meteo** (CC BY 4.0) : prévision pluie/température à 7 jours pour
+  la « décision du jour » de la porte Agriculteur.
+- **geoBoundaries / OpenStreetMap** (ODbL 1.0) : limites réelles des
+  24 gouvernorats, simplifiées pour la carte.
 - Coefficients de culture de style FAO-56, arrondis à des fins pédagogiques.
 - Détail complet et attributions : [DATA_SOURCES.md](DATA_SOURCES.md) et
   [METHODOLOGY.md](METHODOLOGY.md).
@@ -52,31 +58,26 @@ confiance.
 - Aucune donnée personnelle, aucun détail d'infrastructure sensible.
 - Le tarif dans l'estimateur de facture est **saisi par l'utilisateur**
   depuis sa propre facture ; QATRA ne publie aucun tarif officiel.
-- Toutes les formules sont publiques et testées (85 tests automatisés) :
+- Toutes les formules sont publiques et testées (97 tests automatisés) :
   chacun peut vérifier, discuter et améliorer les hypothèses.
 
 ## Déploiement : simple et gratuit
 
-QATRA est un site statique et un petit modèle Python. Il se déploie
-gratuitement (par exemple GitHub Pages ou Cloudflare Pages), sans serveur,
-sans base de données, sans clé d'API et sans coût d'hébergement. Le code est
-sous licence MIT : réutilisable, adaptable et traduisible librement.
+QATRA est un site statique et un petit modèle Python, en ligne sur
+Cloudflare Pages (https://qatra-tn.pages.dev/), sans serveur, sans base de
+données, sans clé d'API et sans coût d'hébergement. Le code est sous
+licence MIT : réutilisable, adaptable et traduisible librement.
 
-## Notre demande
+## Usages possibles
 
-Nous cherchons un **retour et un pilote**, pas un financement :
+Cette note présente l'outil ; elle ne formule aucune demande formelle.
+Des usages possibles, si une institution le souhaite : un retour sur
+l'utilité des outils pour ses publics (écoles, communes, agriculteurs),
+un pilote avec quelques écoles utilisant l'audit d'eau scolaire, ou une
+relecture des traductions française et arabe.
 
-1. Un avis sur l'utilité des outils pour vos publics (écoles, communes,
-   agriculteurs).
-2. L'accès, si possible, à des données publiques agrégées plus récentes pour
-   ancrer les scénarios.
-3. Un atelier de validation avec des utilisateurs réels — par exemple
-   quelques écoles utilisant l'audit d'eau scolaire.
-4. Une relecture des traductions française et arabe.
-
-Avec ces retours, QATRA peut devenir un compagnon pédagogique durable :
-valoriser l'eau, éclairer les choix, et aider chaque Tunisien à décider
-mieux, goutte après goutte.
+L'objectif reste simple : valoriser l'eau, éclairer les choix, et aider
+chaque Tunisien à décider mieux, goutte après goutte.
 
 ---
 
@@ -120,8 +121,13 @@ mieux, goutte après goutte.
   الموارد المتجدّدة، السحوبات حسب القطاع، والمعدّلات طويلة المدى.
 - **بلاغ البنك الدولي** (2026-09-22): الإطار العمومي الحديث لأولويات
   المياه في تونس.
-- **نشرة السدود للمرصد الوطني للفلاحة (ONAGRI)**، كما نقلتها Écolo Mag:
-  سياق موسمي مجمّع للمخزون.
+- **تصريح الإدارة العامة للسدود** (23 ديسمبر 2026، في موزاييك، نقلتو
+  Espace Manager): السدود 42.3% (989.63 مليون م³)؛ الشمال ≈50%، الوطن
+  القبلي 57%، الوسط 9.3%. رقم مؤرّخ، ما يتقدّمش أبداً كأنو مباشر.
+- **Open-Meteo** (رخصة CC BY 4.0): توقّع مطر وحرارة 7 أيّام لـ«قرار
+  اليوم» في باب الفلاح.
+- **geoBoundaries / OpenStreetMap** (رخصة ODbL 1.0): حدود الولايات الـ24
+  الحقيقية، مبسّطة للخريطة.
 - معاملات محصول على نمط FAO-56، مقرّبة لأغراض تعليمية.
 - التفاصيل الكاملة والإسنادات: [DATA_SOURCES.md](DATA_SOURCES.md) و
   [METHODOLOGY.md](METHODOLOGY.md).
@@ -136,28 +142,25 @@ mieux, goutte après goutte.
 - لا بيانات شخصية ولا تفاصيل حسّاسة عن البنية التحتية.
 - التعريفة في مقدّر الفاتورة **يُدخلها المستعمل** من فاتورته الخاصة؛
   «قطرة» لا تنشر أيّ تعريفة رسمية.
-- كلّ الصيغ منشورة ومختبَرة (85 اختبارًا آليًا): يمكن للجميع التحقّق منها
+- كلّ الصيغ منشورة ومختبَرة (97 اختبارًا آليًا): يمكن للجميع التحقّق منها
   ومناقشتها وتحسين فرضياتها.
 
 ## النشر: بسيط ومجاني
 
-«قطرة» موقع ثابت ونموذج Python صغير. يُنشَر مجانًا (مثلًا على GitHub Pages
-أو Cloudflare Pages)، دون خادم ودون قاعدة بيانات ودون مفتاح API ودون كلفة
-استضافة. الشيفرة برخصة MIT: قابلة لإعادة الاستعمال والتكييف والترجمة
-بحرّية.
+«قطرة» موقع ثابت ونموذج Python صغير، منشور على Cloudflare Pages
+(https://qatra-tn.pages.dev/)، دون خادم ودون قاعدة بيانات ودون مفتاح API
+ودون كلفة استضافة. الشيفرة برخصة MIT: قابلة لإعادة الاستعمال والتكييف
+والترجمة بحرّية.
 
-## طلبنا
+## استعمالات ممكنة
 
-نبحث عن **رأي وتجربة أولى**، لا عن تمويل:
+هذه المذكّرة تقدّم الأداة؛ ما هي حتى طلب رسمي. استعمالات ممكنة، كان
+مؤسّسة تحبّ: رأي في فائدة الأدوات لجمهورها (المدارس والبلديات والفلاحون)،
+تجربة أولى مع بعض المدارس تستعمل التدقيق المائي المدرسي، وإلا مراجعة
+الترجمتين الفرنسية والعربية.
 
-1. رأي في فائدة الأدوات لجمهوركم (المدارس والبلديات والفلاحون).
-2. النفاذ، إن أمكن، إلى بيانات عمومية مجمّعة أحدث لتثبيت السيناريوهات.
-3. ورشة تحقّق مع مستعملين حقيقيين — مثلًا بعض المدارس تستعمل التدقيق
-   المائي المدرسي.
-4. مراجعة الترجمتين الفرنسية والعربية.
-
-بهذه الملاحظات، يمكن أن تصبح «قطرة» رفيقًا تعليميًا دائمًا: تثمين الماء،
-وإنارة الاختيارات، ومساعدة كلّ تونسي على قرار أفضل، قطرة بعد قطرة.
+الهدف يبقى ساهل: تثمين الماء، وإنارة الاختيارات، ومساعدة كلّ تونسي على
+قرار أفضل، قطرة بعد قطرة.
 
 ---
 

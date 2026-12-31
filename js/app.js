@@ -77,6 +77,24 @@
     }, 0) / popTotal;
     var reserve = reserveMonths(s);
 
+    /* Sector donut follows the agriculture lever; the remainder keeps
+       the FAO baseline municipal:industry ratio of 23:2. */
+    var rest = 100 - s.agri;
+    var muni = rest * 23 / 25, ind = rest * 2 / 25;
+    var circ = 2 * Math.PI * 46;
+    var seg = function (cls, pct, offsetPct) {
+      var el = document.querySelector(cls);
+      if (!el) return;
+      el.style.strokeDasharray = (circ * pct / 100) + " " + circ;
+      el.style.strokeDashoffset = String(-circ * offsetPct / 100);
+    };
+    seg(".donut-agri", s.agri, 0);
+    seg(".donut-muni", muni, s.agri);
+    seg(".donut-ind", ind, s.agri + muni);
+    if ($("donut-agri-pct")) $("donut-agri-pct").textContent = Math.round(s.agri) + "%";
+    if ($("donut-muni-pct")) $("donut-muni-pct").textContent = Math.round(muni) + "%";
+    if ($("donut-ind-pct")) $("donut-ind-pct").textContent = Math.round(ind) + "%";
+
     $("national-risk").textContent = Math.round(national);
     $("national-level").textContent = t(levelKey(national));
     var arc = $("gauge-arc");
@@ -116,7 +134,8 @@
     $("sel-stats").textContent =
       t("riskWord") + " " + Math.round(sel.risk) + "/100 (" + t(levelKey(sel.risk)) + ") · " +
       t("rainWord") + " ≈ " + sel.region.rainfallMm + " mm · " +
-      t("reserveWord") + " " + sel.region.reserveIndex + "/100";
+      t("reserveWord") + " " + sel.region.reserveIndex + "/100 · " +
+      t("illusShort");
 
     /* Alerts — same triggers as Python run_scenario() */
     var alertItems = [];
@@ -145,7 +164,8 @@
         "<small style=\"font-size:.95rem;color:var(--muted)\">/100 · " + t(levelKey(row.risk)) + "</small></p>" +
         '<div class="meter"><i style="width:' + row.risk + "%;background:" + riskColor(row.risk) + '"></i></div>' +
         '<p class="meta">' + t("rainWord") + " ≈ " + r.rainfallMm + " mm · " +
-        t("reserveWord") + " " + r.reserveIndex + "/100</p></button>";
+        t("reserveWord") + " " + r.reserveIndex + "/100 · " +
+        t("illusShort") + "</p></button>";
     }).join("");
     document.querySelectorAll("[data-card]").forEach(function (btn) {
       btn.addEventListener("click", function () { selectRegion(btn.getAttribute("data-card")); });
@@ -177,6 +197,11 @@
     var govSel = GOVS.filter(function (g) { return g.iso === selectedGov; })[0];
     if (govSel && govSel.region !== id) selectedGov = null;
     $("irr-region").value = id;
+    var pf = $("pf-region");
+    if (pf && pf.value !== id) {
+      pf.value = id;
+      pf.dispatchEvent(new Event("change", { bubbles: true }));
+    }
     renderScenario();
     renderIrrigation();
   }

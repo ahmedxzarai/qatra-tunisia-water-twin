@@ -6,6 +6,7 @@
 <title>QATRA — Tunisia Water Twin · قطرة</title>
 <meta name="description" content="Every drop counts. QATRA turns Tunisia's water numbers into tools for farmers, households, municipalities, schools and hotels.">
 <meta name="theme-color" content="#083F42">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.open-meteo.com; base-uri 'self'; form-action 'self'">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="canonical" href="https://qatra-tn.pages.dev/">
 <meta property="og:type" content="website">
@@ -44,7 +45,7 @@
       <article class="kpi"><strong>378 <small>m³</small></strong><span data-i18n="kpi1"></span></article>
       <article class="kpi"><strong>500 <small>m³</small></strong><span data-i18n="kpi2"></span></article>
       <article class="kpi"><strong>75<small>%</small></strong><span data-i18n="kpi3"></span></article>
-      <article class="kpi accent"><strong>30.9<small>%</small></strong><span data-i18n="kpi4"></span></article>
+      <article class="kpi accent"><strong>42.3<small>%</small></strong><span data-i18n="kpi4"></span></article>
     </section>
     <p class="kpi-note" data-i18n="kpiNote"></p>
   </div>
@@ -122,6 +123,7 @@
       <div class="guide-text">
         <p class="card-label" data-p18n="guideLabel">Simply</p>
         <p class="guide-line" data-p18n="guideTwin">This is Tunisia's water in one picture. Move the rain lever and watch which regions feel it first.</p>
+        <p class="decision-line" id="decision-twin" aria-live="polite"></p>
       </div>
       <button type="button" class="btn guide-btn" data-example="twin" data-p18n="tryExample">Try an example</button>
     </div>
@@ -133,6 +135,7 @@
       <p class="lede" data-i18n="mapSub"></p>
       <div class="legend" aria-hidden="true">
         <span><i class="sw low"></i><span data-i18n="legendLow"></span></span>
+        <span><i class="sw moderate"></i><span data-i18n="legendModerate"></span></span>
         <span><i class="sw mid"></i><span data-i18n="legendMid"></span></span>
         <span><i class="sw high"></i><span data-i18n="legendHigh"></span></span>
       </div>
@@ -220,9 +223,9 @@
             <circle class="donut-ind" cx="60" cy="60" r="46"/>
           </svg>
           <ul class="donut-legend">
-            <li><i class="sw teal"></i><span data-i18n="agriL"></span> <strong>75%</strong></li>
-            <li><i class="sw orange"></i><span data-i18n="muniL"></span> <strong>23%</strong></li>
-            <li><i class="sw sand"></i><span data-i18n="indL"></span> <strong>2%</strong></li>
+            <li><i class="sw teal"></i><span data-i18n="agriL"></span> <strong id="donut-agri-pct">75%</strong></li>
+            <li><i class="sw orange"></i><span data-i18n="muniL"></span> <strong id="donut-muni-pct">23%</strong></li>
+            <li><i class="sw sand"></i><span data-i18n="indL"></span> <strong id="donut-ind-pct">2%</strong></li>
           </ul>
         </div>
       </article>
@@ -242,7 +245,9 @@
     <div class="guide-card">
       <div class="guide-text">
         <p class="card-label" data-p18n="guideLabel">Simply</p>
-        <p class="guide-line" data-p18n="guideFarmer">You have land? Tell us your region and its size, and we tell you what to plant with the water you have, and how much to water each week.</p>
+        <p class="guide-line" data-p18n="guideFarmer">You have land? Choose your region and its size, and see what to plant with the water you have, and how much to water each week.</p>
+        <p class="decision-line" id="decision-farmer" aria-live="polite"></p>
+        <p class="weather-line" id="weather-line" aria-live="polite"></p>
       </div>
       <button type="button" class="btn guide-btn" data-example="farmer" data-p18n="tryExample">Try an example</button>
     </div>
@@ -260,6 +265,8 @@
           <div><label for="pf-region" data-p18n="fRegion">Region</label><select id="pf-region"></select></div>
           <div><label for="pf-availability" data-p18n="fAvailability">Water availability</label><select id="pf-availability"></select></div>
           <div><label for="pf-area" data-p18n="fArea">Area (hectares)</label><input id="pf-area" type="number" min="0" step="0.1" value="2"></div>
+          <div><label for="pf-yield" data-p18n="fYield">Expected yield (t/ha, optional)</label><input id="pf-yield" type="number" min="0" step="0.1" placeholder="—"></div>
+          <div><label for="pf-price" data-p18n="fPrice">Your price (TND/t, optional)</label><input id="pf-price" type="number" min="0" step="10" placeholder="—"></div>
         </div>
         <p class="recommended" id="pf-recommended" aria-live="polite"></p>
         <div id="pf-crop-results" class="crop-list" aria-live="polite"></div>
@@ -345,7 +352,7 @@
         <p class="tool-sub" data-p18n="billSub"></p>
         <div class="form-grid">
           <div><label for="ph-bill-m3" data-p18n="billM3">Monthly use (m³)</label><input id="ph-bill-m3" type="number" min="0" step="0.5" value="15"></div>
-          <div><label for="ph-tariff" data-p18n="tariff">Your tariff from your bill (TND / m³) — not official</label><input id="ph-tariff" type="number" min="0" step="0.01" value="1"></div>
+          <div><label for="ph-tariff" data-p18n="tariff">Your tariff from your bill (TND / m³) — not official</label><input id="ph-tariff" type="number" min="0" step="0.01" placeholder="e.g. 1.00"></div>
           <div><label for="ph-people" data-p18n="peopleHome">People in the home</label><input id="ph-people" type="number" min="1" step="1" value="4"></div>
           <div class="slider-field">
             <label for="ph-saving"><span data-p18n="savingPct">Saving target</span> <output id="ph-saving-out" for="ph-saving">20%</output></label>
@@ -359,14 +366,20 @@
           <div class="stat"><span data-p18n="litresPersonDay">Litres / person / day</span><strong id="ph-lppd">—</strong></div>
           <div class="stat"><span data-p18n="afterSaving">After saving (L / person / day)</span><strong id="ph-lppd-after">—</strong></div>
         </div>
-        <h4 data-p18n="billCheckTitle">Saving plan</h4>
-        <ul class="checklist">
-          <li><label><input type="checkbox" id="ph-check-1"> <span data-p18n="bc1"></span></label></li>
-          <li><label><input type="checkbox" id="ph-check-2"> <span data-p18n="bc2"></span></label></li>
-          <li><label><input type="checkbox" id="ph-check-3"> <span data-p18n="bc3"></span></label></li>
-          <li><label><input type="checkbox" id="ph-check-4"> <span data-p18n="bc4"></span></label></li>
-          <li><label><input type="checkbox" id="ph-check-5"> <span data-p18n="bc5"></span></label></li>
-        </ul>
+        <h4 data-p18n="billCheckTitle">Saving plan — ranked by your numbers</h4>
+        <ul class="checklist plan-list" id="ph-plan"></ul>
+        <p class="note" data-p18n="planNote"></p>
+        <details class="meter-log">
+          <summary data-p18n="meterLogTitle">Monthly meter log (on this device only)</summary>
+          <div class="form-grid meter-log-form">
+            <div><label for="ph-log-month" data-p18n="meterLogMonth">Month</label><input id="ph-log-month" type="month"></div>
+            <div><label for="ph-log-reading" data-p18n="meterLogReading">Meter reading (m³)</label><input id="ph-log-reading" type="number" min="0" step="0.001" placeholder="—"></div>
+          </div>
+          <button type="button" class="btn btn-ghost" id="ph-log-add" data-p18n="meterLogAdd">Add reading</button>
+          <div id="ph-log-chart" class="meter-log-chart" aria-hidden="true"></div>
+          <ul class="meter-log-list" id="ph-log-list"></ul>
+          <p class="note" data-p18n="meterLogNote"></p>
+        </details>
       </article>
     </div>
     <div class="tool-grid tool-grid-offset advisor-wide">
@@ -489,15 +502,9 @@
       </article>
 
       <article class="card tool-card">
-        <h3 data-p18n="schoolCheckTitle">Saving plan for the school</h3>
-        <ul class="checklist">
-          <li><label><input type="checkbox" id="ps-check-1"> <span data-p18n="sc1"></span></label></li>
-          <li><label><input type="checkbox" id="ps-check-2"> <span data-p18n="sc2"></span></label></li>
-          <li><label><input type="checkbox" id="ps-check-3"> <span data-p18n="sc3"></span></label></li>
-          <li><label><input type="checkbox" id="ps-check-4"> <span data-p18n="sc4"></span></label></li>
-          <li><label><input type="checkbox" id="ps-check-5"> <span data-p18n="sc5"></span></label></li>
-          <li><label><input type="checkbox" id="ps-check-6"> <span data-p18n="sc6"></span></label></li>
-        </ul>
+        <h3 data-p18n="schoolCheckTitle">Saving plan — ranked by your numbers</h3>
+        <ul class="checklist plan-list" id="ps-plan"></ul>
+        <p class="note" data-p18n="planNote"></p>
         <p class="advice" data-p18n="schoolAdvice"></p>
       </article>
     </div>
@@ -538,15 +545,9 @@
       </article>
 
       <article class="card tool-card">
-        <h3 data-p18n="hotelCheckTitle">Saving plan</h3>
-        <ul class="checklist">
-          <li><label><input type="checkbox" id="pt-check-1"> <span data-p18n="hc1"></span></label></li>
-          <li><label><input type="checkbox" id="pt-check-2"> <span data-p18n="hc2"></span></label></li>
-          <li><label><input type="checkbox" id="pt-check-3"> <span data-p18n="hc3"></span></label></li>
-          <li><label><input type="checkbox" id="pt-check-4"> <span data-p18n="hc4"></span></label></li>
-          <li><label><input type="checkbox" id="pt-check-5"> <span data-p18n="hc5"></span></label></li>
-          <li><label><input type="checkbox" id="pt-check-6"> <span data-p18n="hc6"></span></label></li>
-        </ul>
+        <h3 data-p18n="hotelCheckTitle">Saving plan — ranked by your numbers</h3>
+        <ul class="checklist plan-list" id="pt-plan"></ul>
+        <p class="note" data-p18n="planNote"></p>
       </article>
     </div>
   </section>
@@ -580,8 +581,9 @@
       <ul class="sources">
         <li><a href="https://data.apps.fao.org/aquastat" target="_blank" rel="noopener">FAO AQUASTAT</a> — <span data-i18n="src1"></span></li>
         <li><a href="https://www.worldbank.org/en/news/press-release/2026/09/22/world-bank-stronger-water-management-could-unlock-growth-protect-jobs" target="_blank" rel="noopener">World Bank (2026)</a> — <span data-i18n="src2"></span></li>
-        <li><a href="https://ecolomagtunisie.tn/en/dossiers/stress-hydrique.html" target="_blank" rel="noopener">ONAGRI via EcoloMag</a> — <span data-i18n="src3"></span></li>
+        <li><a href="https://espacemanager.com/barrages-tunisiens-un-taux-de-remplissage-de-423-leau-potable-garantie-pour-lete-2027/" target="_blank" rel="noopener">Espace Manager (23 Dec 2026)</a> — <span data-i18n="src3"></span></li>
         <li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries / OpenStreetMap</a> — <span data-i18n="src4"></span></li>
+        <li><a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> — <span data-i18n="src5"></span></li>
       </ul>
     </article>
   </section>

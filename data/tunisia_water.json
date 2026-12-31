@@ -1,1 +1,140 @@
-{"metadata":{"model_label":"Synthetic scenario model — illustrative, educational estimates only","purpose":"Educational, synthetic scenario model built from public aggregate open data. It is not an official forecast and does not describe sensitive infrastructure in detail.","rainfall_by_region_note":"Regional rainfall_mm values are illustrative round values reflecting the north-to-south gradient, not official station or governorate averages.","region_indices_note":"ILLUSTRATIVE relative indices (0-100) derived from the broad north/centre/south rainfall gradient. They are NOT official governorate statistics and must not be presented as such.","title":"QATRA Tunisia Water Twin — public aggregate data"},"national":{"absolute_scarcity_threshold_m3_per_person_per_year":500,"agriculture_share_of_withdrawal_pct_approx":75,"agriculture_withdrawal_km3":2.88,"average_rainfall_mm":207,"centre_dams_filling_pct_2025_08_25":9.9,"dam_filling_pct_2025_08_25":30.9,"industry_withdrawal_km3":0.08,"municipal_withdrawal_km3":0.88,"renewable_water_m3_per_person_per_year":378,"renewable_water_m3_per_person_per_year_approx_world_bank":380,"share_of_reserve_in_north_pct":92,"total_renewable_water_km3":4.62,"total_withdrawal_km3":3.85,"water_stress_pct":97.05},"regions":[{"agriculture_share":60,"demand_index":55,"groundwater_stress":35,"id":"northwest","indices_are_illustrative":true,"name_ar":"الشمال الغربي","name_en":"Northwest","name_fr":"Nord-Ouest","population_pressure":40,"rainfall_mm":650,"reserve_index":85,"supply_index":78},{"agriculture_share":25,"demand_index":92,"groundwater_stress":55,"id":"greater_tunis","indices_are_illustrative":true,"name_ar":"تونس الكبرى","name_en":"Greater Tunis","name_fr":"Grand Tunis","population_pressure":95,"rainfall_mm":450,"reserve_index":65,"supply_index":60},{"agriculture_share":75,"demand_index":70,"groundwater_stress":70,"id":"cap_bon_northeast","indices_are_illustrative":true,"name_ar":"الوطن القبلي والشمال الشرقي","name_en":"Cap Bon & Northeast","name_fr":"Cap Bon et Nord-Est","population_pressure":70,"rainfall_mm":550,"reserve_index":60,"supply_index":65},{"agriculture_share":80,"demand_index":60,"groundwater_stress":75,"id":"centre_west","indices_are_illustrative":true,"name_ar":"الوسط الغربي","name_en":"Centre-West","name_fr":"Centre-Ouest","population_pressure":55,"rainfall_mm":300,"reserve_index":35,"supply_index":42},{"agriculture_share":65,"demand_index":78,"groundwater_stress":80,"id":"sahel","indices_are_illustrative":true,"name_ar":"الساحل","name_en":"Sahel","name_fr":"Sahel","population_pressure":80,"rainfall_mm":350,"reserve_index":30,"supply_index":48},{"agriculture_share":55,"demand_index":50,"groundwater_stress":90,"id":"south","indices_are_illustrative":true,"name_ar":"الجنوب","name_en":"South","name_fr":"Sud","population_pressure":45,"rainfall_mm":120,"reserve_index":12,"supply_index":22}],"sources":[{"covers":"Renewable water ~378 m3/person/year, total renewable 4.62 km3, withdrawal 3.85 km3, agriculture 2.88 km3 (~75%), municipal 0.88 km3, industry 0.08 km3, average rainfall 207 mm","name":"FAO AQUASTAT (2023), CC-BY-4.0","url":"https://data.apps.fao.org/aquastat"},{"covers":"Water stress 97.05%","name":"FAO AQUASTAT Tunisia factsheet","url":"https://storage.googleapis.com/fao-aquastat.appspot.com/countries_regions/factsheets/summary_statistics/en/TUN-CF.pdf"},{"covers":"~380 m3/person/year, below the 500 m3 absolute-scarcity threshold","name":"World Bank press release (2026-09-22)","url":"https://www.worldbank.org/en/news/press-release/2026/09/22/world-bank-stronger-water-management-could-unlock-growth-protect-jobs"},{"covers":"Dam filling 30.9% on 25 Aug 2025, centre dams 9.9%, 92% of reserve in the north","name":"ONAGRI figures via Écolo Mag Tunisie","url":"https://ecolomagtunisie.tn/en/dossiers/stress-hydrique.html"}]}
+{
+ "metadata": {
+  "model_label": "Synthetic scenario model — illustrative, educational estimates only",
+  "purpose": "Educational, synthetic scenario model built from public aggregate open data. It is not an official forecast and does not describe sensitive infrastructure in detail.",
+  "rainfall_by_region_note": "Regional rainfall_mm values are illustrative round values reflecting the north-to-south gradient, not official station or governorate averages.",
+  "region_indices_note": "ILLUSTRATIVE relative indices (0-100) derived from the broad north/centre/south rainfall gradient. They are NOT official governorate statistics and must not be presented as such.",
+  "title": "QATRA Tunisia Water Twin — public aggregate data"
+ },
+ "national": {
+  "absolute_scarcity_threshold_m3_per_person_per_year": 500,
+  "agriculture_share_of_withdrawal_pct_approx": 75,
+  "agriculture_withdrawal_km3": 2.88,
+  "average_rainfall_mm": 207,
+  "cap_bon_dams_filling_pct_2026_12_23": 57,
+  "centre_dams_filling_pct_2026_12_23": 9.3,
+  "dam_filling_pct_2026_12_23": 42.3,
+  "dam_volume_million_m3_2026_12_23": 989.63,
+  "industry_withdrawal_km3": 0.08,
+  "municipal_withdrawal_km3": 0.88,
+  "north_dams_filling_pct_2026_12_23_approx": 50,
+  "renewable_water_m3_per_person_per_year": 378,
+  "renewable_water_m3_per_person_per_year_approx_world_bank": 380,
+  "total_renewable_water_km3": 4.62,
+  "total_withdrawal_km3": 3.85,
+  "water_stress_pct": 97.05
+ },
+ "regions": [
+  {
+   "agriculture_share": 60,
+   "demand_index": 55,
+   "groundwater_stress": 35,
+   "id": "northwest",
+   "indices_are_illustrative": true,
+   "name_ar": "الشمال الغربي",
+   "name_en": "Northwest",
+   "name_fr": "Nord-Ouest",
+   "population_pressure": 40,
+   "rainfall_mm": 650,
+   "reserve_index": 85,
+   "supply_index": 78
+  },
+  {
+   "agriculture_share": 25,
+   "demand_index": 92,
+   "groundwater_stress": 55,
+   "id": "greater_tunis",
+   "indices_are_illustrative": true,
+   "name_ar": "تونس الكبرى",
+   "name_en": "Greater Tunis",
+   "name_fr": "Grand Tunis",
+   "population_pressure": 95,
+   "rainfall_mm": 450,
+   "reserve_index": 65,
+   "supply_index": 60
+  },
+  {
+   "agriculture_share": 75,
+   "demand_index": 70,
+   "groundwater_stress": 70,
+   "id": "cap_bon_northeast",
+   "indices_are_illustrative": true,
+   "name_ar": "الوطن القبلي والشمال الشرقي",
+   "name_en": "Cap Bon & Northeast",
+   "name_fr": "Cap Bon et Nord-Est",
+   "population_pressure": 70,
+   "rainfall_mm": 550,
+   "reserve_index": 60,
+   "supply_index": 65
+  },
+  {
+   "agriculture_share": 80,
+   "demand_index": 60,
+   "groundwater_stress": 75,
+   "id": "centre_west",
+   "indices_are_illustrative": true,
+   "name_ar": "الوسط الغربي",
+   "name_en": "Centre-West",
+   "name_fr": "Centre-Ouest",
+   "population_pressure": 55,
+   "rainfall_mm": 300,
+   "reserve_index": 35,
+   "supply_index": 42
+  },
+  {
+   "agriculture_share": 65,
+   "demand_index": 78,
+   "groundwater_stress": 80,
+   "id": "sahel",
+   "indices_are_illustrative": true,
+   "name_ar": "الساحل",
+   "name_en": "Sahel",
+   "name_fr": "Sahel",
+   "population_pressure": 80,
+   "rainfall_mm": 350,
+   "reserve_index": 30,
+   "supply_index": 48
+  },
+  {
+   "agriculture_share": 55,
+   "demand_index": 50,
+   "groundwater_stress": 90,
+   "id": "south",
+   "indices_are_illustrative": true,
+   "name_ar": "الجنوب",
+   "name_en": "South",
+   "name_fr": "Sud",
+   "population_pressure": 45,
+   "rainfall_mm": 120,
+   "reserve_index": 12,
+   "supply_index": 22
+  }
+ ],
+ "sources": [
+  {
+   "covers": "Renewable water ~378 m3/person/year, total renewable 4.62 km3, withdrawal 3.85 km3, agriculture 2.88 km3 (~75%), municipal 0.88 km3, industry 0.08 km3, average rainfall 207 mm",
+   "name": "FAO AQUASTAT (2023), CC-BY-4.0",
+   "url": "https://data.apps.fao.org/aquastat"
+  },
+  {
+   "covers": "Water stress 97.05%",
+   "name": "FAO AQUASTAT Tunisia factsheet",
+   "url": "https://storage.googleapis.com/fao-aquastat.appspot.com/countries_regions/factsheets/summary_statistics/en/TUN-CF.pdf"
+  },
+  {
+   "covers": "~380 m3/person/year, below the 500 m3 absolute-scarcity threshold",
+   "name": "World Bank press release (2026-09-22)",
+   "url": "https://www.worldbank.org/en/news/press-release/2026/09/22/world-bank-stronger-water-management-could-unlock-growth-protect-jobs"
+  },
+  {
+   "covers": "Dam filling 42.3% (989.63 million m3) on 23 Dec 2026; North ~50%, Cap Bon 57%, Centre 9.3%",
+   "name": "Direction generale des barrages statement, 23 Dec 2026, via Mosaique FM, reported by Espace Manager",
+   "url": "https://espacemanager.com/barrages-tunisiens-un-taux-de-remplissage-de-423-leau-potable-garantie-pour-lete-2027/"
+  },
+  {
+   "covers": "7-day rain and temperature forecast for the Farmer door weather line and Today's decision",
+   "name": "Open-Meteo forecast API, CC BY 4.0, free non-commercial use",
+   "url": "https://open-meteo.com"
+  }
+ ]
+}

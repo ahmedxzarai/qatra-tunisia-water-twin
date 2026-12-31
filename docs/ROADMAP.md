@@ -16,7 +16,7 @@ front of every feature.
   check, rainwater harvesting and a user-tariff bill estimator for families;
   a school water audit for real schools; a municipality plan and regional
   priority ranking; a hotel plan per guest-night.
-- Public formulas, public sources, 85 automated tests, MIT licence,
+- Public formulas, public sources, 97 automated tests, MIT licence,
   free static deployment — no server, no database, no API keys.
 
 ## Principles that do not change
@@ -34,7 +34,10 @@ front of every feature.
 
 ## Next — near term
 
-- Publish the live demo (GitHub Pages) and link it from the README.
+- Live at https://qatra-tn.pages.dev/ (Cloudflare Pages). Next level
+  shipped: Today's decision from live Open-Meteo forecast + dated dam
+  level, ranked saving plans, optional crop economics, monthly meter
+  log — all inside the existing doors, no new clutter.
 - Pilot the school audit with a few real schools; simplify whatever they
   find confusing, keep whatever they ask for twice.
 - Review the French and Arabic wording with native readers, especially the
@@ -47,8 +50,8 @@ front of every feature.
 ## Later — with partners and better public data
 
 - Anchor scenario baselines to newer public aggregate data as it is
-  published (FAO AQUASTAT updates, ONAGRI bulletins), recording each change
-  in [DATA_SOURCES.md](DATA_SOURCES.md).
+  published (FAO AQUASTAT updates, dated dam statements), recording each
+  change in [DATA_SOURCES.md](DATA_SOURCES.md).
 - Seasonal guidance views (what to plant, store and repair, by season),
   validated with agronomists before publication.
 - Municipality comparison view using only figures municipalities choose to
@@ -64,7 +67,8 @@ front of every feature.
   infrastructure information.
 - No accounts, no tracking, no personal data collection.
 - No paid services, no API keys, no lock-in: if QATRA cannot run free and
-  open, the feature does not ship.
+  open, the feature does not ship. (Open-Meteo's free non-commercial,
+  keyless forecast is the one external call, with attribution.)
 
 ## The ask
 

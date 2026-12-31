@@ -44,9 +44,9 @@ class TestData(unittest.TestCase):
         self.assertEqual(n["industry_withdrawal_km3"], 0.08)
         self.assertEqual(n["average_rainfall_mm"], 207)
         self.assertEqual(n["water_stress_pct"], 97.05)
-        self.assertEqual(n["dam_filling_pct_2025_08_25"], 30.9)
-        self.assertEqual(n["centre_dams_filling_pct_2025_08_25"], 9.9)
-        self.assertEqual(n["share_of_reserve_in_north_pct"], 92)
+        self.assertEqual(n["dam_filling_pct_2026_12_23"], 42.3)
+        self.assertEqual(n["centre_dams_filling_pct_2026_12_23"], 9.3)
+        self.assertEqual(n["cap_bon_dams_filling_pct_2026_12_23"], 57)
 
     def test_below_absolute_scarcity_threshold(self):
         n = national_stats()

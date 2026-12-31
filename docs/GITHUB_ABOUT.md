@@ -13,12 +13,10 @@ QATRA — Tunisia Water Twin: an open, educational scenario explorer asking what
 ## Website
 
 ```text
-GitHub Pages address — add here once Pages is enabled and the live URL is confirmed.
+https://qatra-tn.pages.dev/
 ```
 
-Do not publish a guessed URL. Enable GitHub Pages first, open the deployed
-site, then paste the exact address into the About panel and the README
-live-demo note.
+Live on Cloudflare Pages from this repository's `main` branch.
 
 ## Topics
 
@@ -32,10 +30,8 @@ fao-aquastat, dashboard, python, education, sustainability
 - **Releases:** uncheck / hide — QATRA is a continuously published static
   site, not versioned release software.
 - **Packages:** uncheck / hide — nothing is published as a package.
-- **Deployments:** keep visible — GitHub Pages deployments are how the live
-  demo is published, and their history is useful provenance.
-- **Environments:** keep the default `github-pages` environment created by
-  Pages; no extra environments are needed.
+- **Deployments:** keep visible if Cloudflare reports them — deployment
+  history is useful provenance for the live demo.
 
 ## Social preview (optional)
 

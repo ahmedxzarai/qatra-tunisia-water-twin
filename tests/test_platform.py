@@ -8,12 +8,18 @@ from qatra.platform import (
     RUNOFF_COEFFICIENTS,
     bill_estimator,
     crop_choice,
+    crop_economics,
     hotel_plan,
+    hotel_plan_ranked,
+    household_plan,
     leak_check,
     municipality_plan,
     rainwater_harvesting,
     region_priority_ranking,
     school_audit,
+    school_plan,
+    today_decision,
+    weather_irrigation_advice,
 )
 
 
@@ -297,7 +303,10 @@ class TestSchoolAudit(unittest.TestCase):
                               target_litres_per_student_day=20)
         self.assertAlmostEqual(result["m3_year_now"], 200.0)
         self.assertAlmostEqual(result["m3_year_target"], 400.0)
-        self.assertLess(result["m3_year_saved"], 0)
+        # Saving is clamped at 0 and flagged, never shown negative.
+        self.assertEqual(result["m3_year_saved"], 0.0)
+        self.assertEqual(result["saving_pct"], 0.0)
+        self.assertTrue(result["target_above_now"])
 
     def test_validation(self):
         with self.assertRaises(ValueError):
@@ -334,10 +343,11 @@ class TestHotelPlan(unittest.TestCase):
         self.assertEqual(result["saving_pct"], 0.0)
         self.assertAlmostEqual(result["litres_per_occupied_room_night"], 375)
 
-    def test_target_above_now_is_negative_saving(self):
+    def test_target_above_now_clamps_saving_at_zero(self):
         result = hotel_plan(10, 100, 1, 200, 300)
-        self.assertLess(result["m3_year_saved"], 0)
-        self.assertLess(result["saving_pct"], 0)
+        self.assertEqual(result["m3_year_saved"], 0.0)
+        self.assertEqual(result["saving_pct"], 0.0)
+        self.assertTrue(result["target_above_now"])
 
     def test_validation(self):
         with self.assertRaises(ValueError):
@@ -352,13 +362,80 @@ class TestHotelPlan(unittest.TestCase):
             hotel_plan(100, 60, 2, 300, -1)
 
 
+class TestNextLevel(unittest.TestCase):
+    def test_weather_advice_replaces_irrigation(self):
+        # 12 mm forecast, 80% effective = 9.6 mm, capped by need 30
+        r = weather_irrigation_advice(12, 30, area_ha=2)
+        self.assertAlmostEqual(r["effective_rain_mm"], 9.6)
+        self.assertAlmostEqual(r["m3_saved_per_ha"], 96.0)
+        self.assertAlmostEqual(r["m3_saved"], 192.0)
+        self.assertEqual(r["action"], "reduce")
+
+    def test_weather_advice_caps_at_need_and_ignores_drizzle(self):
+        r = weather_irrigation_advice(100, 20)
+        self.assertAlmostEqual(r["effective_rain_mm"], 20.0)
+        r = weather_irrigation_advice(3, 30)
+        self.assertEqual(r["effective_rain_mm"], 0.0)
+        self.assertEqual(r["action"], "water_as_planned")
+
+    def test_today_decision_actions(self):
+        self.assertEqual(today_decision(12, 30)["action"], "delay")
+        self.assertEqual(today_decision(12, 30)["delay_days"], 2)
+        self.assertEqual(today_decision(7, 30)["action"], "reduce")
+        self.assertEqual(today_decision(1, 30)["action"], "water_as_planned")
+
+    def test_today_decision_no_forecast_never_invents_rain(self):
+        r = today_decision(None, 30)
+        self.assertEqual(r["action"], "no_forecast")
+        self.assertIsNone(r["forecast_rain_mm_7d"])
+        self.assertEqual(r["m3_saved"], 0.0)
+        self.assertEqual(r["dam_filling_pct"], 42.3)
+
+    def test_crop_economics(self):
+        # need 25 mm/week * 20 weeks * 10 = 5000 m3/ha; 8 t * 900 = 7200
+        r = crop_economics(25, 8, 900)
+        self.assertAlmostEqual(r["season_m3_per_ha"], 5000.0)
+        self.assertAlmostEqual(r["dinar_per_m3"], 1.44)
+        with self.assertRaises(ValueError):
+            crop_economics(25, 0, 900)
+
+    def test_household_plan_ranks_leak_first(self):
+        plan = household_plan(leak_litres_day=100, showers_per_day=4,
+                              laundry_loads_week=5, garden_m2=40,
+                              monthly_m3=15)
+        self.assertEqual(plan[0]["action"], "fix_leak")
+        self.assertAlmostEqual(plan[0]["estimated_saving"], 3.0)
+        # Leak pinned first; the rest ranked by estimated saving.
+        savings = [a["estimated_saving"] for a in plan[1:]]
+        self.assertEqual(savings, sorted(savings, reverse=True))
+
+    def test_school_and_hotel_plans_ranked(self):
+        plan = school_plan(600, leaking_taps=3)
+        self.assertEqual(plan[0]["action"], "repair_taps")
+        self.assertAlmostEqual(plan[0]["estimated_saving"], 17.1)
+        plan = hotel_plan_ranked(80, 65, 1.8, 300, 220)
+        self.assertEqual(plan[0]["action"], "shower_heads")
+        self.assertGreater(plan[0]["estimated_saving"],
+                           plan[1]["estimated_saving"])
+
+    def test_least_thirsty_label_when_over_budget(self):
+        # South, low budget: even olive needs ~30 mm > 18 budget
+        r = crop_choice("south", "low")
+        self.assertEqual(r["ranked"][0]["verdict"], "over")
+        self.assertEqual(r["recommended_label"], "least_thirsty")
+        r = crop_choice("northwest", "high")
+        self.assertEqual(r["recommended_label"], "recommended")
+
+
 class TestPackageExports(unittest.TestCase):
     def test_version_and_exports(self):
-        self.assertEqual(qatra.__version__, "2.0.0")
+        self.assertEqual(qatra.__version__, "2.1.0")
         for name in ("crop_choice", "rainwater_harvesting", "leak_check",
                      "bill_estimator", "municipality_plan",
                      "region_priority_ranking", "school_audit",
-                     "hotel_plan",
+                     "hotel_plan", "today_decision",
+                     "weather_irrigation_advice", "crop_economics",
+                     "household_plan", "school_plan", "hotel_plan_ranked",
                      "AVAILABILITY_BUDGET_MM_WEEK", "RUNOFF_COEFFICIENTS"):
             self.assertTrue(hasattr(qatra, name), name)
             self.assertIn(name, qatra.__all__)

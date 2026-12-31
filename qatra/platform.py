@@ -117,6 +117,11 @@ def crop_choice(region_id, availability, area_ha=1.0):
         "supply_index": region["supply_index"],
         "ranked": ranked,
         "recommended": ranked[0]["crop"],
+        # When even the best crop is over budget, say so honestly:
+        # it is the least thirsty option, not a recommendation.
+        "recommended_label": ("least_thirsty"
+                              if ranked[0]["verdict"] == "over"
+                              else "recommended"),
         "assumptions": "Drip irrigation on loam; FAO-style crop coefficients; "
                        "illustrative regional supply index.",
         "model_label": "Educational estimate — check soil, weather and crop "
@@ -280,7 +285,7 @@ def school_audit(students, school_days_year=190, litres_per_student_day=25,
     daily_now = students * litres + leak_litres_day
     m3_now = daily_now * days / 1000.0
     m3_target = students * target * days / 1000.0
-    m3_saved = m3_now - m3_target
+    m3_saved = max(0.0, m3_now - m3_target)  # never a negative "saving"
 
     tips = []
     if taps:
@@ -303,6 +308,7 @@ def school_audit(students, school_days_year=190, litres_per_student_day=25,
         "m3_year_saved": round(m3_saved, 2),
         "m3_saved_year": round(m3_saved, 2),
         "saving_pct": round(m3_saved / m3_now * 100.0, 2) if m3_now else 0.0,
+        "target_above_now": m3_target > m3_now,
         "litres_per_student_day_effective": round(daily_now / students, 2),
         "tips": tips,
         "assumption": "Target assumes leaking taps are repaired; each "
@@ -402,7 +408,7 @@ def hotel_plan(rooms, occupancy_pct, guests_per_room,
     guest_nights = rooms * 365.0 * occupancy / 100.0 * guests
     m3_now = guest_nights * litres_now / 1000.0
     m3_target = guest_nights * litres_target / 1000.0
-    m3_saved = m3_now - m3_target
+    m3_saved = max(0.0, m3_now - m3_target)  # never a negative "saving"
 
     return {
         "rooms": rooms,
@@ -416,8 +422,190 @@ def hotel_plan(rooms, occupancy_pct, guests_per_room,
         "m3_year_saved": round(m3_saved, 2),
         "m3_saved_year": round(m3_saved, 2),
         "saving_pct": round(m3_saved / m3_now * 100.0, 2) if m3_now else 0.0,
+        "target_above_now": m3_target > m3_now,
         "litres_per_occupied_room_night": round(litres_now * guests, 2),
         "target_litres_per_occupied_room_night": round(litres_target * guests, 2),
         "model_label": "Educational planning estimate — meter laundry, pools "
                        "and gardens separately for a real audit.",
     }
+
+
+# --------------------------------------------------------------------------
+# Next level: weather decision, ranked plans, crop economics
+# --------------------------------------------------------------------------
+
+# Fraction of forecast rain assumed to reach the root zone (labelled
+# estimate wherever shown). Forecast source: Open-Meteo (CC BY 4.0).
+EFFECTIVE_RAIN_FRACTION = 0.80
+# Season length assumed only for the optional dinar-per-m3 figure.
+SEASON_WEEKS_ASSUMED = 20
+
+
+def weather_irrigation_advice(forecast_rain_mm_7d, weekly_need_mm,
+                              area_ha=1.0):
+    """How much of this week's irrigation forecast rain can replace.
+
+    effective_mm = min(0.80 * forecast_rain_mm_7d, weekly_need_mm)
+    Below 5 mm of forecast rain the advice is to water as planned.
+    m3 saved = effective_mm * area_ha * 10 (1 mm over 1 ha = 10 m3).
+    """
+    rain = _number("forecast_rain_mm_7d", forecast_rain_mm_7d, 0, 1000)
+    need = _number("weekly_need_mm", weekly_need_mm, 0, 500)
+    area = _number("area_ha", area_ha, 0, 10000, low_open=True)
+    effective = min(EFFECTIVE_RAIN_FRACTION * rain, need) if rain >= 5 else 0.0
+    return {
+        "forecast_rain_mm_7d": rain,
+        "weekly_need_mm": need,
+        "effective_rain_mm": round(effective, 2),
+        "reduce_irrigation_mm": round(effective, 2),
+        "m3_saved_per_ha": round(effective * 10.0, 2),
+        "m3_saved": round(effective * area * 10.0, 2),
+        "action": "reduce" if effective > 0 else "water_as_planned",
+        "assumption": "80% of forecast rain reaches the root zone; "
+                      "forecast by Open-Meteo (CC BY 4.0). Estimate.",
+    }
+
+
+def today_decision(forecast_rain_mm_7d, weekly_need_mm, area_ha=1.0,
+                   dam_filling_pct=42.3):
+    """One concrete decision from forecast + dated dam level + crop need.
+
+    forecast_rain_mm_7d may be None (weather unavailable): the decision
+    then uses dam level and crop need only and never invents rain.
+    Actions: delay (rain >= 10 mm), reduce (5-10 mm),
+    water_as_planned (< 5 mm), no_forecast (None).
+    """
+    need = _number("weekly_need_mm", weekly_need_mm, 0, 500)
+    area = _number("area_ha", area_ha, 0, 10000, low_open=True)
+    dam = _number("dam_filling_pct", dam_filling_pct, 0, 100)
+    if forecast_rain_mm_7d is None:
+        return {
+            "action": "no_forecast", "forecast_rain_mm_7d": None,
+            "effective_rain_mm": 0.0, "delay_days": 0,
+            "m3_saved_per_ha": 0.0, "m3_saved": 0.0,
+            "dam_filling_pct": dam,
+            "assumption": "No forecast available; dam level is dated "
+                          "23 Dec 2026. Estimate.",
+        }
+    advice = weather_irrigation_advice(forecast_rain_mm_7d, need, area)
+    rain = advice["forecast_rain_mm_7d"]
+    action = ("delay" if rain >= 10 else
+              "reduce" if rain >= 5 else "water_as_planned")
+    return {
+        "action": action,
+        "forecast_rain_mm_7d": rain,
+        "effective_rain_mm": advice["effective_rain_mm"],
+        "delay_days": 2 if action == "delay" else 0,
+        "m3_saved_per_ha": advice["m3_saved_per_ha"],
+        "m3_saved": advice["m3_saved"],
+        "dam_filling_pct": dam,
+        "assumption": advice["assumption"],
+    }
+
+
+def crop_economics(need_mm_week, yield_t_per_ha, price_tnd_per_t,
+                   season_weeks=SEASON_WEEKS_ASSUMED):
+    """Optional dinar-per-m3 from the farmer's own yield and price.
+
+    season water (m3/ha) = need_mm_week * season_weeks * 10
+    dinar_per_m3 = yield_t_per_ha * price_tnd_per_t / season water
+    QATRA invents no prices: both inputs are the farmer's.
+    """
+    need = _number("need_mm_week", need_mm_week, 0, 500, low_open=True)
+    yld = _number("yield_t_per_ha", yield_t_per_ha, 0, 1000, low_open=True)
+    price = _number("price_tnd_per_t", price_tnd_per_t, 0, 1_000_000,
+                    low_open=True)
+    weeks = _number("season_weeks", season_weeks, 1, 52)
+    season_m3_ha = need * weeks * 10.0
+    revenue_ha = yld * price
+    return {
+        "season_m3_per_ha": round(season_m3_ha, 2),
+        "revenue_tnd_per_ha": round(revenue_ha, 2),
+        "dinar_per_m3": round(revenue_ha / season_m3_ha, 3),
+        "season_weeks_assumed": weeks,
+        "assumption": f"{weeks:g}-week season at the weekly need above; "
+                      "yield and price are the farmer's own. Estimate.",
+    }
+
+
+def _rank(actions, pin_first=None):
+    """Order (action_id, estimated_saving) pairs, biggest saving first.
+
+    Ties keep the original order. ``pin_first`` names an action that
+    always leads when its saving is positive (a running leak is fixed
+    before optimisation, whatever the arithmetic says). Savings are
+    estimates, labelled as such wherever they are shown.
+    """
+    def key(p):
+        action, saving = p[1]
+        pinned = 0 if (action == pin_first and saving > 0) else 1
+        return (pinned, -saving, p[0])
+    ordered = sorted(enumerate(actions), key=key)
+    return [{"action": action, "estimated_saving": round(saving, 2),
+             "rank": rank}
+            for rank, (_, (action, saving)) in enumerate(ordered, start=1)]
+
+
+def household_plan(leak_litres_day=0, showers_per_day=0, laundry_loads_week=0,
+                   garden_m2=0, monthly_m3=0):
+    """Ranked household actions, estimated m3 saved per month.
+
+    Coefficients mirror the household saver: shower 72 -> 42 L,
+    laundry load 50 -> 35 L, garden 4 -> 2.5 L/m2/day, basin washing
+    an estimated 3% of monthly use. Leak saving is the measured leak.
+    """
+    leak = _number("leak_litres_day", leak_litres_day, 0, 100000)
+    showers = _number("showers_per_day", showers_per_day, 0, 100)
+    laundry = _number("laundry_loads_week", laundry_loads_week, 0, 100)
+    garden = _number("garden_m2", garden_m2, 0, 100000)
+    monthly = _number("monthly_m3", monthly_m3, 0, 10000)
+    return _rank([
+        ("fix_leak", leak * 30.0 / 1000.0),
+        ("showers", showers * (72 - 42) * 30.0 / 1000.0),
+        ("laundry", laundry * (50 - 35) * 52.0 / 12.0 / 1000.0),
+        ("basin", monthly * 0.03),
+        ("garden", garden * (4 - 2.5) * 30.0 / 1000.0),
+    ], pin_first="fix_leak")
+
+
+def school_plan(students, school_days_year=190, litres_per_student_day=25,
+                leaking_taps=0):
+    """Ranked school actions, estimated m3 saved per year.
+
+    Tap repair is the audit's own tap figure; aerators/push-button taps
+    an estimated 10% of student use; the rest enable saving and are
+    ranked after the quantified actions (saving shown as 0 = enabling).
+    """
+    audit = school_audit(students, school_days_year,
+                         litres_per_student_day,
+                         litres_per_student_day, leaking_taps)
+    student_use = students * litres_per_student_day * school_days_year / 1000.0
+    return _rank([
+        ("repair_taps", audit["leak_litres_day"] * school_days_year / 1000.0),
+        ("aerators", student_use * 0.10),
+        ("meter_team", 0.0),
+        ("garden_drip", 0.0),
+        ("rain_barrel", 0.0),
+        ("celebrate", 0.0),
+    ], pin_first="repair_taps")
+
+
+def hotel_plan_ranked(rooms, occupancy_pct, guests_per_room,
+                      litres_per_guest_night, target_litres_per_guest_night):
+    """Ranked hotel actions as estimated shares of the target gap.
+
+    Shares of the now-to-target saving (m3/year): shower heads/aerators
+    30%, cisterns 20%, linen reuse 15%, pool cover 15%, garden drip 10%;
+    sub-metering enables the rest (0 = enabling). Estimates, labelled.
+    """
+    plan = hotel_plan(rooms, occupancy_pct, guests_per_room,
+                      litres_per_guest_night, target_litres_per_guest_night)
+    gap = plan["m3_year_saved"]
+    return _rank([
+        ("shower_heads", gap * 0.30),
+        ("cisterns", gap * 0.20),
+        ("linen_reuse", gap * 0.15),
+        ("pool_cover", gap * 0.15),
+        ("garden_drip", gap * 0.10),
+        ("sub_meter", 0.0),
+    ])
