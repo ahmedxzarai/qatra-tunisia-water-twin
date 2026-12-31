@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run benchmark (if present)
+        run: |
+          if [ -f benchmark.py ]; then
+            python benchmark.py
+          elif [ -f benchmarks/benchmark.py ]; then
+            python benchmarks/benchmark.py
+          elif [ -f benchmark/benchmark.py ]; then
+            python benchmark/benchmark.py
+          else
+            echo "No benchmark script found; skipping."
+          fi
+
+      - name: Scan for secret-like patterns
+        run: |
+          set +e
+          grep -RInE \
+            --exclude-dir=.git \
+            --exclude=ci.yml \
+            -e 'AKIA[0-9A-Z]{16}' \
+            -e 'ghp_[A-Za-z0-9]{20,}' \
+            -e 'github_pat_[A-Za-z0-9_]{20,}' \
+            -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' \
+            -e 'xox[baprs]-[A-Za-z0-9-]{10,}' \
+            . > /tmp/secret-scan.txt
+          status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "Secret-like patterns found:"
+            cat /tmp/secret-scan.txt
+            exit 1
+          fi
+          echo "No secret-like patterns found."
