@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63" height="24" role="img" aria-label="Python: 3">
+  <rect width="63" height="24" rx="6" fill="#14201F"/>
+  <rect x="47" width="16" height="24" rx="6" fill="#0E7C7B"/>
+  <rect x="47" width="8" height="24" fill="#0E7C7B"/>
+  <text x="24" y="16" fill="#FAF6EE" font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle">Python</text>
+  <text x="55" y="16" fill="#FFFFFF" font-family="Verdana,Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">3</text>
+</svg>

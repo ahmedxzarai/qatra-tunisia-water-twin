@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">QATRA Tunisia Water Twin architecture</title>
+  <desc id="desc">Open data feeds a Python model and a static dashboard. A scenario engine turns rainfall, storage and demand assumptions into views for farmers, households, municipalities and students.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E86A2C"/>
+    </marker>
+    <style>
+      .h{font:700 30px Georgia,serif;fill:#14201F}
+      .sub{font:15px Arial,sans-serif;fill:#465654}
+      .box{fill:#FFFFFF;stroke:#D8D0C2;stroke-width:1.5}
+      .ink{fill:#14201F}.teal{fill:#0E7C7B}.orange{fill:#E86A2C}
+      .t{font:700 19px Arial,sans-serif;fill:#14201F}
+      .s{font:14px Arial,sans-serif;fill:#465654}
+      .small{font:12.5px Arial,sans-serif;fill:#465654}
+      .line{stroke:#E86A2C;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#FAF6EE"/>
+  <rect x="0" y="0" width="960" height="8" fill="#0E7C7B"/>
+  <text x="480" y="58" text-anchor="middle" class="h">QATRA — Tunisia Water Twin</text>
+  <text x="480" y="86" text-anchor="middle" class="sub">From public water data to a question anyone can explore: what changes when the rain changes?</text>
+
+  <!-- Open data -->
+  <rect x="48" y="150" width="200" height="190" rx="18" class="box"/>
+  <rect x="48" y="150" width="200" height="10" rx="5" class="teal"/>
+  <text x="148" y="198" text-anchor="middle" class="t">Open Data</text>
+  <text x="148" y="232" text-anchor="middle" class="s">FAO AQUASTAT</text>
+  <text x="148" y="260" text-anchor="middle" class="s">World Bank</text>
+  <text x="148" y="288" text-anchor="middle" class="s">ONAGRI bulletins</text>
+  <text x="148" y="318" text-anchor="middle" class="small">public · aggregate</text>
+
+  <!-- Model + dashboard -->
+  <rect x="318" y="128" width="250" height="104" rx="18" class="box"/>
+  <rect x="318" y="128" width="250" height="10" rx="5" class="orange"/>
+  <text x="443" y="172" text-anchor="middle" class="t">Python Model</text>
+  <text x="443" y="200" text-anchor="middle" class="s">storage · demand · stress</text>
+
+  <rect x="318" y="268" width="250" height="104" rx="18" class="box"/>
+  <rect x="318" y="268" width="250" height="10" rx="5" class="teal"/>
+  <text x="443" y="312" text-anchor="middle" class="t">Static Dashboard</text>
+  <text x="443" y="340" text-anchor="middle" class="s">maps · charts · scenarios</text>
+
+  <!-- Scenario engine -->
+  <rect x="638" y="150" width="200" height="190" rx="18" class="ink"/>
+  <text x="738" y="198" text-anchor="middle" style="font:700 19px Arial,sans-serif;fill:#FAF6EE">Scenario Engine</text>
+  <text x="738" y="234" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#DDE8E6">rainfall change</text>
+  <text x="738" y="262" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#DDE8E6">dam storage</text>
+  <text x="738" y="290" text-anchor="middle" style="font:14px Arial,sans-serif;fill:#DDE8E6">demand pressure</text>
+  <rect x="688" y="306" width="100" height="6" rx="3" class="orange"/>
+
+  <path d="M248 215 C285 215 285 180 312 180" class="line"/>
+  <path d="M248 285 C285 285 285 320 312 320" class="line"/>
+  <path d="M568 205 C605 205 600 238 632 238" class="line"/>
+  <path d="M568 320 C605 320 600 268 632 262" class="line"/>
+
+  <!-- Audiences -->
+  <rect x="118" y="420" width="724" height="72" rx="18" fill="#EAF2F1" stroke="#BFD9D7"/>
+  <text x="480" y="450" text-anchor="middle" class="t">Who it is for</text>
+  <text x="480" y="476" text-anchor="middle" class="s">Farmers · Households · Municipalities · Students</text>
+  <path d="M738 340 C738 392 620 392 560 414" class="line"/>
+  <text x="480" y="522" text-anchor="middle" class="small">Illustrative and educational — a way to explore trade-offs, not an official forecast.</text>
+</svg>

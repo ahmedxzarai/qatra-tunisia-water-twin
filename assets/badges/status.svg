@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="24" role="img" aria-label="Status: educational">
+  <rect width="125" height="24" rx="6" fill="#14201F"/>
+  <rect x="47" width="78" height="24" rx="6" fill="#8A5A2B"/>
+  <rect x="47" width="8" height="24" fill="#8A5A2B"/>
+  <text x="24" y="16" fill="#FAF6EE" font-family="Verdana,Arial,sans-serif" font-size="11" text-anchor="middle">Status</text>
+  <text x="86" y="16" fill="#FFFFFF" font-family="Verdana,Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">educational</text>
+</svg>

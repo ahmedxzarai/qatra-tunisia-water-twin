@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QATRA — Tunisia Water Twin · قطرة</title>
+<meta name="description" content="QATRA, an educational Tunisia water scenario twin: six regions, four levers, one transparent formula.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#scenario" data-i18n="skip">Skip to scenario</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <p class="eyebrow" data-i18n="eyebrow">Tunisia Water Twin · قطرة</p>
+      <div class="lang" role="group" aria-label="Language / Langue / اللغة">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-fr" aria-pressed="false">FR</button>
+        <button type="button" id="lang-ar" aria-pressed="false" lang="ar">عربي</button>
+      </div>
+    </div>
+    <h1>QATRA <span class="arabic" lang="ar" dir="rtl">قطرة</span></h1>
+    <p class="tagline" data-i18n="tagline">Every drop counts — read Tunisia's water before it reads you.</p>
+    <p class="sub" data-i18n="sub"></p>
+
+    <section class="kpis" aria-label="Key figures">
+      <article class="kpi"><strong>378 <small>m³</small></strong><span data-i18n="kpi1"></span></article>
+      <article class="kpi"><strong>500 <small>m³</small></strong><span data-i18n="kpi2"></span></article>
+      <article class="kpi"><strong>75<small>%</small></strong><span data-i18n="kpi3"></span></article>
+      <article class="kpi accent"><strong>30.9<small>%</small></strong><span data-i18n="kpi4"></span></article>
+    </section>
+    <p class="kpi-note" data-i18n="kpiNote"></p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,55 C180,15 360,90 540,55 C720,20 900,85 1080,50 C1240,20 1360,60 1440,40 L1440,90 L0,90 Z"/></svg>
+</header>
+
+<main class="wrap">
+
+  <nav class="tools-nav" data-p18n-aria="toolsLabel" aria-label="Platform tools">
+    <span class="tools-nav-label" data-p18n="toolsLabel">Platform tools</span>
+    <a class="tool-chip" href="#farmer-plus" data-p18n="navFarmer">Farmer+</a>
+    <a class="tool-chip" href="#household-plus" data-p18n="navHousehold">Household+</a>
+    <a class="tool-chip" href="#municipality" data-p18n="navMuni">Municipality</a>
+    <a class="tool-chip" href="#school" data-p18n="navSchool">School</a>
+    <a class="tool-chip" href="#hotel" data-p18n="navHotel">Hotel</a>
+  </nav>
+
+  <section class="split" aria-labelledby="map-title">
+    <div>
+      <h2 id="map-title" data-i18n="mapTitle"></h2>
+      <p class="lede" data-i18n="mapSub"></p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw low"></i><span data-i18n="legendLow"></span></span>
+        <span><i class="sw mid"></i><span data-i18n="legendMid"></span></span>
+        <span><i class="sw high"></i><span data-i18n="legendHigh"></span></span>
+      </div>
+      <p class="note" data-i18n="illustrative"></p>
+      <article class="card selected-card" aria-live="polite">
+        <p class="card-label" data-i18n="selected"></p>
+        <h3 id="sel-name">—</h3>
+        <p id="sel-ar" class="sel-ar" lang="ar" dir="rtl"></p>
+        <p id="sel-note"></p>
+        <p class="sel-gov" id="sel-gov"></p>
+        <p class="sel-stats" id="sel-stats"></p>
+      </article>
+    </div>
+
+    <figure class="map-card">
+      <svg id="tunisia-map" viewBox="0 0 400 560" role="group" aria-label="Map of Tunisia: 24 governorates grouped into six water regions">
+        <g id="gov-paths"></g>
+        <g class="map-labels" id="gov-labels" aria-hidden="true"></g>
+      </svg>
+      <figcaption data-i18n="mapCaption"></figcaption>
+    </figure>
+  </section>
+
+  <section id="scenario" aria-labelledby="scenario-title">
+    <h2 id="scenario-title" data-i18n="scenarioTitle"></h2>
+    <p class="lede" data-i18n="scenarioSub"></p>
+
+    <div class="controls card">
+      <div class="control">
+        <label for="in-rain"><span data-i18n="rain"></span> <output id="out-rain" for="in-rain">0%</output></label>
+        <input id="in-rain" type="range" min="-50" max="30" step="1" value="0">
+      </div>
+      <div class="control">
+        <label for="in-demand"><span data-i18n="demand"></span> <output id="out-demand" for="in-demand">0%</output></label>
+        <input id="in-demand" type="range" min="0" max="30" step="1" value="0">
+      </div>
+      <div class="control">
+        <label for="in-agri"><span data-i18n="agri"></span> <output id="out-agri" for="in-agri">75%</output></label>
+        <input id="in-agri" type="range" min="60" max="85" step="1" value="75">
+      </div>
+      <div class="control">
+        <label for="in-eff"><span data-i18n="eff"></span> <output id="out-eff" for="in-eff">0%</output></label>
+        <input id="in-eff" type="range" min="0" max="40" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="gauge-row">
+      <article class="card gauge-card" aria-live="polite">
+        <p class="card-label" data-i18n="nationalRisk"></p>
+        <svg viewBox="0 0 200 115" class="gauge" aria-hidden="true">
+          <path class="gauge-track" d="M20,100 A80,80 0 0 1 180,100"/>
+          <path id="gauge-arc" class="gauge-arc" d="M20,100 A80,80 0 0 1 180,100"/>
+        </svg>
+        <p class="gauge-value"><span id="national-risk">—</span><small>/100 · <span id="national-level"></span></small></p>
+      </article>
+      <article class="card" aria-live="polite">
+        <p class="card-label" data-i18n="reserve"></p>
+        <p class="big-number"><span id="reserve-months">—</span> <small data-i18n="months"></small></p>
+        <p class="note" data-i18n="illustrative"></p>
+      </article>
+      <article class="card alerts" aria-live="polite">
+        <p class="card-label" data-i18n="alerts"></p>
+        <ul id="alerts-list"></ul>
+      </article>
+    </div>
+
+    <div id="region-cards" class="region-grid" aria-live="polite"></div>
+
+    <details class="formula card">
+      <summary data-i18n="formulaTitle"></summary>
+      <p data-i18n="formula"></p>
+    </details>
+  </section>
+
+  <section aria-labelledby="charts-title">
+    <h2 id="charts-title" data-i18n="chartsTitle"></h2>
+    <div class="charts">
+      <article class="card">
+        <h3 data-i18n="sectorTitle"></h3>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Agriculture 75%, municipal 23%, industry 2%">
+            <circle class="donut-bg" cx="60" cy="60" r="46"/>
+            <circle class="donut-agri" cx="60" cy="60" r="46"/>
+            <circle class="donut-muni" cx="60" cy="60" r="46"/>
+            <circle class="donut-ind" cx="60" cy="60" r="46"/>
+          </svg>
+          <ul class="donut-legend">
+            <li><i class="sw teal"></i><span data-i18n="agriL"></span> <strong>75%</strong></li>
+            <li><i class="sw orange"></i><span data-i18n="muniL"></span> <strong>23%</strong></li>
+            <li><i class="sw sand"></i><span data-i18n="indL"></span> <strong>2%</strong></li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <h3 data-i18n="riskChartTitle"></h3>
+        <div id="risk-chart" class="bars"></div>
+      </article>
+      <article class="card">
+        <h3 data-i18n="rainGradTitle"></h3>
+        <div id="rain-chart" class="bars rain-bars"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="split advisors" aria-labelledby="irr-title">
+    <article class="card advisor">
+      <h2 id="irr-title" data-i18n="irrTitle"></h2>
+      <p class="lede" data-i18n="irrSub"></p>
+      <div class="form-grid">
+        <div><label for="irr-crop" data-i18n="crop"></label><select id="irr-crop"></select></div>
+        <div><label for="irr-soil" data-i18n="soil"></label><select id="irr-soil"></select></div>
+        <div><label for="irr-region" data-i18n="region"></label><select id="irr-region"></select></div>
+        <div><label for="irr-area" data-i18n="area"></label><input id="irr-area" type="number" min="0.1" max="1000" step="0.1" value="2"></div>
+        <div><label for="irr-method" data-i18n="method"></label><select id="irr-method"></select></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="big-number"><span id="irr-mm">—</span> <small>mm / <span data-i18n="perWeek"></span></small></p>
+        <p><strong id="irr-m3">—</strong> m³ <span data-i18n="perWeek"></span> · <strong id="irr-saving">—</strong> <span data-i18n="savingFlood"></span></p>
+        <p><span class="card-label" data-i18n="schedule"></span><br><span id="irr-schedule"></span></p>
+        <p id="irr-advice" class="advice"></p>
+      </div>
+    </article>
+
+    <article class="card advisor">
+      <h2 data-i18n="homeTitle"></h2>
+      <p class="lede" data-i18n="homeSub"></p>
+      <div class="form-grid">
+        <div><label for="home-people" data-i18n="people"></label><input id="home-people" type="number" min="1" max="20" step="1" value="4"></div>
+        <div><label for="home-showers" data-i18n="showers"></label><input id="home-showers" type="number" min="0" max="30" step="1" value="4"></div>
+        <div><label for="home-laundry" data-i18n="laundry"></label><input id="home-laundry" type="number" min="0" max="30" step="1" value="5"></div>
+        <div><label for="home-garden" data-i18n="garden"></label><input id="home-garden" type="number" min="0" max="5000" step="5" value="40"></div>
+        <div class="check"><input id="home-leak" type="checkbox"><label for="home-leak" data-i18n="leak"></label></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="compare">
+          <div><p class="card-label" data-i18n="now"></p><p class="big-number"><span id="home-now">—</span></p></div>
+          <div><p class="card-label" data-i18n="optimised"></p><p class="big-number teal-text"><span id="home-opt">—</span></p></div>
+        </div>
+        <p><span data-i18n="litresDay"></span> · <strong id="home-saving">—</strong> <span data-i18n="savedDay"></span> (<span id="home-saving-pct">—</span>)</p>
+        <div class="home-bars" aria-hidden="true"><div id="home-bar-now" class="home-bar now-bar"></div><div id="home-bar-opt" class="home-bar opt-bar"></div></div>
+        <p class="advice" data-i18n="homeTips"></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== Platform v2 tools (js/platform.js) ===== -->
+  <section id="farmer-plus" class="platform-section" aria-labelledby="farmer-title">
+    <p class="card-label" data-p18n="farmerEyebrow">Farmer+</p>
+    <h2 id="farmer-title" data-p18n="farmerTitle">Choose the crop your water can carry</h2>
+    <p class="lede" data-p18n="farmerSub"></p>
+    <div class="tool-grid">
+      <article class="card tool-card">
+        <h3 data-p18n="cropTitle">Crop choice</h3>
+        <p class="tool-sub" data-p18n="cropSub"></p>
+        <div class="form-grid">
+          <div><label for="pf-region" data-p18n="fRegion">Region</label><select id="pf-region"></select></div>
+          <div><label for="pf-availability" data-p18n="fAvailability">Water availability</label><select id="pf-availability"></select></div>
+          <div><label for="pf-area" data-p18n="fArea">Area (hectares)</label><input id="pf-area" type="number" min="0" step="0.1" value="2"></div>
+        </div>
+        <p class="recommended" id="pf-recommended" aria-live="polite"></p>
+        <div id="pf-crop-results" class="crop-list" aria-live="polite"></div>
+        <p class="note" data-p18n="cropNote"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h3 data-p18n="rainTitle">Rainwater harvesting</h3>
+        <p class="tool-sub" data-p18n="rainSub"></p>
+        <div class="form-grid">
+          <div><label for="pf-rain-area" data-p18n="rainArea">Catchment area (m²)</label><input id="pf-rain-area" type="number" min="0" step="1" value="100"></div>
+          <div><label for="pf-rainfall" data-p18n="rainfall">Rainfall (mm / year)</label><input id="pf-rainfall" type="number" min="0" step="1" value="300"></div>
+          <div><label for="pf-surface" data-p18n="surface">Surface</label><select id="pf-surface"></select></div>
+          <div><label for="pf-daily-need" data-p18n="dailyNeed">Daily need (litres)</label><input id="pf-daily-need" type="number" min="0" step="1" value="200"></div>
+        </div>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="rainM3Year">Harvested (m³ / year)</span><strong id="pf-rain-m3">—</strong></div>
+          <div class="stat"><span data-p18n="rainDays">Days of supply / year</span><strong id="pf-rain-days">—</strong></div>
+          <div class="stat"><span data-p18n="tankSize">Suggested tank (m³)</span><strong id="pf-tank">—</strong></div>
+        </div>
+        <p class="note" data-p18n="rainNote"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="household-plus" class="platform-section" aria-labelledby="household-title">
+    <p class="card-label" data-p18n="hhEyebrow">Household+</p>
+    <h2 id="household-title" data-p18n="hhTitle">Find the leak, then shrink the bill</h2>
+    <p class="lede" data-p18n="hhSub"></p>
+    <div class="tool-grid">
+      <article class="card tool-card">
+        <h3 data-p18n="leakTitle">Leak check</h3>
+        <p class="tool-sub" data-p18n="leakSub"></p>
+        <div class="form-grid">
+          <div><label for="ph-meter-start" data-p18n="meterStart">Meter at start (m³)</label><input id="ph-meter-start" type="number" min="0" step="0.001" value="100"></div>
+          <div><label for="ph-meter-end" data-p18n="meterEnd">Meter at end (m³)</label><input id="ph-meter-end" type="number" min="0" step="0.001" value="100.01"></div>
+          <div><label for="ph-hours" data-p18n="hoursBetween">Hours between readings</label><input id="ph-hours" type="number" min="0" step="0.5" value="10"></div>
+          <div><label for="ph-drips" data-p18n="dripsPerMin">Drips per minute (a tap)</label><input id="ph-drips" type="number" min="0" step="1" value="6"></div>
+        </div>
+        <p class="tool-error" id="ph-leak-error" role="alert" hidden></p>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="meterRate">Meter (L / day)</span><strong id="ph-meter-rate">—</strong></div>
+          <div class="stat"><span data-p18n="dripRate">Drip estimate (L / day)</span><strong id="ph-drip-rate">—</strong></div>
+          <div class="stat"><span data-p18n="leakTotal">Leak total (L / day)</span><strong id="ph-leak-total">—</strong></div>
+          <div class="stat"><span data-p18n="leakMonth">Per month (m³)</span><strong id="ph-leak-month">—</strong></div>
+          <div class="stat"><span data-p18n="leakYear">Per year (m³)</span><strong id="ph-leak-year">—</strong></div>
+        </div>
+        <p class="severity-line"><span class="badge" id="ph-severity">—</span></p>
+        <p class="advice" id="ph-severity-advice" aria-live="polite"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h3 data-p18n="billTitle">Bill estimator</h3>
+        <p class="tool-sub" data-p18n="billSub"></p>
+        <div class="form-grid">
+          <div><label for="ph-bill-m3" data-p18n="billM3">Monthly use (m³)</label><input id="ph-bill-m3" type="number" min="0" step="0.5" value="15"></div>
+          <div><label for="ph-tariff" data-p18n="tariff">Your tariff from your bill (TND / m³) — not official</label><input id="ph-tariff" type="number" min="0" step="0.01" value="1"></div>
+          <div><label for="ph-people" data-p18n="peopleHome">People in the home</label><input id="ph-people" type="number" min="1" step="1" value="4"></div>
+          <div class="slider-field">
+            <label for="ph-saving"><span data-p18n="savingPct">Saving target</span> <output id="ph-saving-out" for="ph-saving">20%</output></label>
+            <input id="ph-saving" type="range" min="0" max="60" step="1" value="20">
+          </div>
+        </div>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="savedM3">Saved (m³ / month)</span><strong id="ph-saved-m3">—</strong></div>
+          <div class="stat"><span data-p18n="moneyMonth">Money saved / month (TND)</span><strong id="ph-money-month">—</strong></div>
+          <div class="stat"><span data-p18n="moneyYear">Money saved / year (TND)</span><strong id="ph-money-year">—</strong></div>
+          <div class="stat"><span data-p18n="litresPersonDay">Litres / person / day</span><strong id="ph-lppd">—</strong></div>
+          <div class="stat"><span data-p18n="afterSaving">After saving (L / person / day)</span><strong id="ph-lppd-after">—</strong></div>
+        </div>
+        <h4 data-p18n="billCheckTitle">Saving plan</h4>
+        <ul class="checklist">
+          <li><label><input type="checkbox" id="ph-check-1"> <span data-p18n="bc1"></span></label></li>
+          <li><label><input type="checkbox" id="ph-check-2"> <span data-p18n="bc2"></span></label></li>
+          <li><label><input type="checkbox" id="ph-check-3"> <span data-p18n="bc3"></span></label></li>
+          <li><label><input type="checkbox" id="ph-check-4"> <span data-p18n="bc4"></span></label></li>
+          <li><label><input type="checkbox" id="ph-check-5"> <span data-p18n="bc5"></span></label></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="municipality" class="platform-section" aria-labelledby="muni-title">
+    <p class="card-label" data-p18n="muniEyebrow">Municipality</p>
+    <h2 id="muni-title" data-p18n="muniTitle">Where first, and what a fix is worth</h2>
+    <p class="lede" data-p18n="muniSub"></p>
+
+    <article class="card tool-card">
+      <h3 data-p18n="rankingTitle">Priority ranking — baseline risk</h3>
+      <p class="tool-sub" data-p18n="rankingSub"></p>
+      <div class="rank-head" aria-hidden="true">
+        <span data-p18n="rankCol">#</span><span data-p18n="regionCol">Region</span>
+        <span data-p18n="riskCol">Risk / 100</span><span data-p18n="bandCol">Band</span>
+      </div>
+      <div id="pm-ranking" class="rank-list" aria-live="polite"></div>
+      <p class="note" data-p18n="rankingNote"></p>
+    </article>
+
+    <div class="tool-grid tool-grid-offset">
+      <article class="card tool-card">
+        <h3 data-p18n="plannerTitle">Intervention planner</h3>
+        <p class="tool-sub" data-p18n="plannerSub"></p>
+        <div class="form-grid">
+          <div><label for="pm-population" data-p18n="mPopulation">Population served</label><input id="pm-population" type="number" min="0" step="100" value="50000"></div>
+          <div><label for="pm-supply" data-p18n="mSupply">Supply (m³ / year)</label><input id="pm-supply" type="number" min="0" step="1000" value="5000000"></div>
+          <div><label for="pm-leak" data-p18n="mLeakPct">Network leak (%)</label><input id="pm-leak" type="number" min="0" max="100" step="1" value="30"></div>
+          <div><label for="pm-leak-reduction" data-p18n="mLeakReduction">Leak reduction (%)</label><input id="pm-leak-reduction" type="number" min="0" max="100" step="1" value="40"></div>
+          <div><label for="pm-efficiency" data-p18n="mEfficiency">Efficiency gain on delivered water (%)</label><input id="pm-efficiency" type="number" min="0" max="100" step="1" value="15"></div>
+        </div>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="leakSaved">Saved from leaks (m³ / year)</span><strong id="pm-leak-saved">—</strong></div>
+          <div class="stat"><span data-p18n="delivered">Delivered after leaks (m³ / year)</span><strong id="pm-delivered">—</strong></div>
+          <div class="stat"><span data-p18n="effSaved">Saved by efficiency (m³ / year)</span><strong id="pm-eff-saved">—</strong></div>
+          <div class="stat"><span data-p18n="totalSaved">Total saved (m³ / year)</span><strong id="pm-total">—</strong></div>
+          <div class="stat"><span data-p18n="pctSupply">Share of supply saved</span><strong id="pm-total-pct">—</strong></div>
+          <div class="stat"><span data-p18n="peopleEq">People-equivalent (100 L / day)</span><strong id="pm-people-eq">—</strong></div>
+          <div class="stat"><span data-p18n="popShare">Of population served</span><strong id="pm-pop-share">—</strong></div>
+        </div>
+      </article>
+
+      <article class="card tool-card" id="pm-summary-card">
+        <h3 data-p18n="summaryTitle">Summary to share</h3>
+        <div id="pm-summary" class="summary-block" aria-live="polite"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="pm-print" data-p18n="printBtn">Print / export summary</button>
+          <button type="button" class="btn btn-ghost" id="pm-copy" data-p18n="copyBtn">Copy text summary</button>
+        </div>
+        <p class="note" id="pm-copy-feedback" aria-live="polite"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="school" class="platform-section" aria-labelledby="school-title">
+    <p class="card-label" data-p18n="schoolEyebrow">School</p>
+    <h2 id="school-title" data-p18n="schoolTitle">A school that knows its water</h2>
+    <p class="lede" data-p18n="schoolSub"></p>
+    <div class="tool-grid">
+      <article class="card tool-card">
+        <h3 data-p18n="auditTitle">School water audit</h3>
+        <p class="tool-sub" data-p18n="auditSub"></p>
+        <div class="form-grid">
+          <div><label for="ps-students" data-p18n="students">Students</label><input id="ps-students" type="number" min="0" step="1" value="600"></div>
+          <div><label for="ps-days" data-p18n="schoolDays">School days / year</label><input id="ps-days" type="number" min="0" max="366" step="1" value="190"></div>
+          <div><label for="ps-litres-now" data-p18n="litresStudentNow">Litres / student / day now</label><input id="ps-litres-now" type="number" min="0" step="1" value="25"></div>
+          <div><label for="ps-litres-target" data-p18n="litresStudentTarget">Target litres / student / day</label><input id="ps-litres-target" type="number" min="0" step="1" value="15"></div>
+          <div><label for="ps-taps" data-p18n="leakingTaps">Leaking taps (count)</label><input id="ps-taps" type="number" min="0" step="1" value="3"></div>
+        </div>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="schoolM3Now">Use now (m³ / year)</span><strong id="ps-m3-now">—</strong></div>
+          <div class="stat"><span data-p18n="schoolM3Target">Use at target (m³ / year)</span><strong id="ps-m3-target">—</strong></div>
+          <div class="stat"><span data-p18n="schoolSaved">Saved (m³ / year)</span><strong id="ps-saved">—</strong></div>
+          <div class="stat"><span data-p18n="savingPctLabel">Saving</span><strong id="ps-saving-pct">—</strong></div>
+          <div class="stat"><span data-p18n="tapShare">Leaking taps (m³ / year)</span><strong id="ps-tap-m3">—</strong></div>
+        </div>
+        <p class="note" data-p18n="auditNote"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h3 data-p18n="schoolCheckTitle">Saving plan for the school</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" id="ps-check-1"> <span data-p18n="sc1"></span></label></li>
+          <li><label><input type="checkbox" id="ps-check-2"> <span data-p18n="sc2"></span></label></li>
+          <li><label><input type="checkbox" id="ps-check-3"> <span data-p18n="sc3"></span></label></li>
+          <li><label><input type="checkbox" id="ps-check-4"> <span data-p18n="sc4"></span></label></li>
+          <li><label><input type="checkbox" id="ps-check-5"> <span data-p18n="sc5"></span></label></li>
+          <li><label><input type="checkbox" id="ps-check-6"> <span data-p18n="sc6"></span></label></li>
+        </ul>
+        <p class="advice" data-p18n="schoolAdvice"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="hotel" class="platform-section" aria-labelledby="hotel-title">
+    <p class="card-label" data-p18n="hotelEyebrow">Hotel / business</p>
+    <h2 id="hotel-title" data-p18n="hotelTitle">Litres per guest-night, honestly</h2>
+    <p class="lede" data-p18n="hotelSub"></p>
+    <div class="tool-grid">
+      <article class="card tool-card">
+        <h3 data-p18n="hotelFormTitle">Your property</h3>
+        <div class="form-grid">
+          <div><label for="pt-rooms" data-p18n="rooms">Rooms</label><input id="pt-rooms" type="number" min="0" step="1" value="80"></div>
+          <div><label for="pt-occupancy" data-p18n="occupancy">Occupancy (%)</label><input id="pt-occupancy" type="number" min="0" max="100" step="1" value="65"></div>
+          <div><label for="pt-guests" data-p18n="guestsPerRoom">Guests per occupied room</label><input id="pt-guests" type="number" min="0" step="0.1" value="1.8"></div>
+          <div><label for="pt-now-litres" data-p18n="litresNow">Litres / guest / night now</label><input id="pt-now-litres" type="number" min="0" step="5" value="300"></div>
+          <div><label for="pt-target-litres" data-p18n="litresTarget">Target litres / guest / night</label><input id="pt-target-litres" type="number" min="0" step="5" value="220"></div>
+        </div>
+        <div class="stat-grid" aria-live="polite">
+          <div class="stat"><span data-p18n="guestNights">Guest-nights / year</span><strong id="pt-guest-nights">—</strong></div>
+          <div class="stat"><span data-p18n="m3Now">Use now (m³ / year)</span><strong id="pt-m3-now">—</strong></div>
+          <div class="stat"><span data-p18n="m3Target">Use at target (m³ / year)</span><strong id="pt-m3-target">—</strong></div>
+          <div class="stat"><span data-p18n="m3Saved">Saved (m³ / year)</span><strong id="pt-m3-saved">—</strong></div>
+          <div class="stat"><span data-p18n="savingPctLabel">Saving</span><strong id="pt-saving-pct">—</strong></div>
+        </div>
+        <p class="note" data-p18n="hotelNote"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h3 data-p18n="hotelCheckTitle">Saving plan</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" id="pt-check-1"> <span data-p18n="hc1"></span></label></li>
+          <li><label><input type="checkbox" id="pt-check-2"> <span data-p18n="hc2"></span></label></li>
+          <li><label><input type="checkbox" id="pt-check-3"> <span data-p18n="hc3"></span></label></li>
+          <li><label><input type="checkbox" id="pt-check-4"> <span data-p18n="hc4"></span></label></li>
+          <li><label><input type="checkbox" id="pt-check-5"> <span data-p18n="hc5"></span></label></li>
+          <li><label><input type="checkbox" id="pt-check-6"> <span data-p18n="hc6"></span></label></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="personas-title">
+    <h2 id="personas-title" data-i18n="personasTitle"></h2>
+    <div class="personas">
+      <article class="card persona"><h3 data-i18n="p1t"></h3><p data-i18n="p1"></p></article>
+      <article class="card persona"><h3 data-i18n="p2t"></h3><p data-i18n="p2"></p></article>
+      <article class="card persona"><h3 data-i18n="p3t"></h3><p data-i18n="p3"></p></article>
+      <article class="card persona"><h3 data-i18n="p4t"></h3><p data-i18n="p4"></p></article>
+    </div>
+  </section>
+
+  <section class="split" aria-labelledby="method-title">
+    <article>
+      <h2 id="method-title" data-i18n="methodTitle"></h2>
+      <p class="lede" data-i18n="methodBody"></p>
+    </article>
+    <article class="card">
+      <h3 data-i18n="sourcesTitle"></h3>
+      <ul class="sources">
+        <li><a href="https://data.apps.fao.org/aquastat" target="_blank" rel="noopener">FAO AQUASTAT</a> — <span data-i18n="src1"></span></li>
+        <li><a href="https://www.worldbank.org/en/news/press-release/2026/09/22/world-bank-stronger-water-management-could-unlock-growth-protect-jobs" target="_blank" rel="noopener">World Bank (2026)</a> — <span data-i18n="src2"></span></li>
+        <li><a href="https://ecolomagtunisie.tn/en/dossiers/stress-hydrique.html" target="_blank" rel="noopener">ONAGRI via EcoloMag</a> — <span data-i18n="src3"></span></li>
+        <li><a href="https://www.geoboundaries.org" target="_blank" rel="noopener">geoBoundaries / OpenStreetMap</a> — <span data-i18n="src4"></span></li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-brand">QATRA <span lang="ar" dir="rtl">قطرة</span> — Tunisia Water Twin</p>
+    <p data-i18n="footerNote"></p>
+    <p class="footer-attr" data-i18n="footerAttr"></p>
+    <p>© Ahmed Zarai — see <a href="LICENSE.txt">LICENSE.txt</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/governorates.js"></script>
+<script src="js/app.js"></script>
+<script src="js/platform.js"></script>
+</body>
+</html>
